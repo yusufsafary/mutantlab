@@ -312,27 +312,122 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  /* guests check-in form */
+  /* guests check-in form: live registry via mutantlab-checkin worker */
+  var CHECKIN_API = "https://mutantlab-checkin.houseartbase.workers.dev";
   var form = document.getElementById("checkin-form");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var status = document.getElementById("checkin-status");
-      if (status) {
-        status.textContent =
-          "Check-in opens soon. Codes are not yet issued, so no code can be verified yet. Watch X for a first code wave.";
-        status.classList.add("show");
+      var chip = form.querySelector(".console-status");
+      var btn = form.querySelector("button[type='submit']");
+      var codeEl = document.getElementById("code");
+      var walletEl = document.getElementById("wallet");
+      var code = codeEl ? codeEl.value.trim().toUpperCase() : "";
+      var wallet = walletEl ? walletEl.value.trim() : "";
+      function show(msg) {
+        if (status) {
+          status.textContent = msg;
+          status.classList.add("show");
+        }
       }
+      function setChip(txt) {
+        if (chip) chip.textContent = txt;
+      }
+      function standing(gtd) {
+        return gtd ? "GTD candidate" : "WL standing";
+      }
+      if (!code && wallet) {
+        setChip("CHECKING");
+        fetch(CHECKIN_API + "/status?wallet=" + encodeURIComponent(wallet))
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function (d) {
+            if (d && d.seat) {
+              setChip("SEAT FOUND");
+              show(
+                "Wallet holds seat " + d.seat + " · " + standing(d.gtdCandidate) + "."
+              );
+            } else if (d && d.error === "BAD_WALLET") {
+              setChip("OPEN");
+              show("Wallet address is not valid. Paste a full address starting with 0x.");
+            } else {
+              setChip("OPEN");
+              show("No seat found for wallet. Check in with a code to lock a seat.");
+            }
+          })
+          .catch(function () {
+            setChip("OPEN");
+            show("Registry is unreachable. Try again in a moment.");
+          });
+        return;
+      }
+      setChip("CHECKING");
+      if (btn) btn.disabled = true;
+      fetch(CHECKIN_API + "/checkin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: code, wallet: wallet }),
+      })
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (d) {
+          if (btn) btn.disabled = false;
+          if (d.ok) {
+            setChip("SEAT LOCKED");
+            show(
+              "Seat locked · Seat " +
+                d.seat +
+                " · " +
+                standing(d.gtdCandidate) +
+                (d.gtdCandidate
+                  ? ". A snapshot confirms final GTD standing before mint day."
+                  : ". A snapshot confirms GTD standing first; WL mint opens right after GTD on drop day.")
+            );
+          } else {
+            setChip("REJECTED");
+            if (d.error === "WALLET_HAS_SEAT")
+              show(
+                "Wallet already holds seat " +
+                  d.seat +
+                  " · " +
+                  standing(d.gtdCandidate) +
+                  ". One wallet holds one seat."
+              );
+            else if (d.error === "CODE_USED")
+              show("Code already used. One code admits one guest, and every code works once.");
+            else if (d.error === "UNKNOWN_CODE")
+              show("Code is not in registry. Check every sign and try again.");
+            else if (d.error === "BAD_FORMAT")
+              show("Wrong code shape. Codes read MUTANT-XXXX-XXXX.");
+            else if (d.error === "BAD_WALLET")
+              show("Wallet address is not valid. Paste a full address starting with 0x.");
+            else if (d.error === "RATE_LIMIT")
+              show("Too many attempts. Wait a minute and try again.");
+            else show(d.message || "Check-in failed. Try again.");
+          }
+        })
+        .catch(function () {
+          if (btn) btn.disabled = false;
+          setChip("OPEN");
+          show("Registry is unreachable. Try again in a moment.");
+        });
     });
   }
 
-  /* guests keypad terminal: ML-XXXX-XXXX formatting, shared by typing and keys */
+  /* guests keypad terminal: MUTANT-XXXX-XXXX formatting, shared by typing and keys */
   var codeInput = document.getElementById("code");
   function formatCode(raw) {
-    var clean = (raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10);
-    var out = clean.slice(0, 2);
-    if (clean.length > 2) out += "-" + clean.slice(2, 6);
-    if (clean.length > 6) out += "-" + clean.slice(6, 10);
+    var clean = (raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!clean) return "";
+    if ("MUTANT".indexOf(clean) === 0) return clean;
+    var rest =
+      clean.indexOf("MUTANT") === 0 ? clean.slice(6, 14) : clean.slice(0, 8);
+    var out = "MUTANT";
+    if (rest.length) out += "-" + rest.slice(0, 4);
+    if (rest.length > 4) out += "-" + rest.slice(4, 8);
     return out;
   }
   if (codeInput) {
