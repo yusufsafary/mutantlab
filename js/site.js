@@ -375,4 +375,74 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     keypad.appendChild(clr);
   }
+
+  /* ===== MI DECODER (collection page) ===== */
+  var decRoot = document.querySelector(".decoder");
+  if (decRoot) {
+    var DEC_BANDS = [
+      { label: "CAGED", min: 1, max: 39, count: "1,833 FILES", share: "55% OF ARCHIVE", band: "BAND MI 01-39 · STANDARD CONTAINMENT", verdict: "Standard file. Clean sticker scenes, common traits, calm under glass.", img: "img/m01.jpg", name: "Patient Zero", labid: "ML-0001 · MI 12" },
+      { label: "FRACTURED", min: 40, max: 69, count: "1,000 FILES", share: "30% OF ARCHIVE", band: "BAND MI 40-69 · CRACKED CONTAINMENT", verdict: "Cracked file. Full scenes plus one rare trait in every file.", img: "img/m07.jpg", name: "Twin Decks", labid: "ML-0007 · MI 52" },
+      { label: "BREACHED", min: 70, max: 89, count: "389 FILES", share: "11.7% OF ARCHIVE", band: "BAND MI 70-89 · BROKEN CONTAINMENT", verdict: "Hot file. Cinematic scenes, glowing effects, two or more rare traits.", img: "img/m11.jpg", name: "Amp Eater", labid: "ML-0011 · MI 83" },
+      { label: "AT LARGE", min: 90, max: 99, count: "111 FILES", share: "3.3% OF ARCHIVE", band: "BAND MI 90-99 · GEN-0 FIRST OUT", verdict: "GEN-0 First Out file. Hand-finished, densest scenes in archive. Approach with a full dossier.", img: "img/m12.jpg", name: "Breakout", labid: "ML-0012 · MI 95" }
+    ];
+    var range = document.getElementById("mi-range");
+    var num = document.getElementById("dec-num");
+    var cls = document.getElementById("dec-class");
+    var bandEl = document.getElementById("dec-band");
+    var countEl = document.getElementById("dec-count");
+    var shareEl = document.getElementById("dec-share");
+    var verdictEl = document.getElementById("dec-verdict");
+    var imgEl = document.getElementById("dec-img");
+    var nameEl = document.getElementById("dec-name");
+    var labidEl = document.getElementById("dec-labid");
+    var statusEl = document.getElementById("dec-status");
+    var strip = document.getElementById("mi-strip");
+    var ticks = [];
+    function bandFor(mi) {
+      for (var i = 0; i < DEC_BANDS.length; i++) if (mi >= DEC_BANDS[i].min && mi <= DEC_BANDS[i].max) return DEC_BANDS[i];
+      return DEC_BANDS[0];
+    }
+    if (strip) {
+      for (var t = 1; t <= 99; t++) {
+        var tick = document.createElement("i");
+        var b = bandFor(t);
+        tick.className = b === DEC_BANDS[0] ? "b1" : b === DEC_BANDS[1] ? "b2" : b === DEC_BANDS[2] ? "b3" : "b4";
+        tick.setAttribute("data-mi", t);
+        tick.setAttribute("aria-hidden", "true");
+        strip.appendChild(tick);
+        ticks.push(tick);
+      }
+    }
+    function render(mi) {
+      var b = bandFor(mi);
+      num.textContent = (mi < 10 ? "0" : "") + mi;
+      cls.textContent = b.label;
+      bandEl.textContent = b.band;
+      countEl.textContent = b.count;
+      shareEl.textContent = b.share;
+      verdictEl.textContent = b.verdict;
+      imgEl.src = b.img;
+      nameEl.textContent = b.name;
+      labidEl.textContent = b.labid;
+      ticks.forEach(function (tk, i) { tk.classList.toggle("on", i === mi - 1); });
+    }
+    range.addEventListener("input", function () { render(parseInt(range.value, 10)); });
+    if (strip) strip.addEventListener("click", function (e) {
+      var mi = e.target.getAttribute && e.target.getAttribute("data-mi");
+      if (mi) { range.value = mi; render(parseInt(mi, 10)); }
+    });
+    var decBtn = document.getElementById("dec-btn");
+    decBtn.addEventListener("click", function () {
+      decRoot.classList.remove("decoding");
+      void decRoot.offsetWidth;
+      decRoot.classList.add("decoding");
+      statusEl.textContent = "DECODING";
+      setTimeout(function () {
+        render(parseInt(range.value, 10));
+        statusEl.textContent = "DECODED · " + bandFor(parseInt(range.value, 10)).label;
+      }, 760);
+      setTimeout(function () { decRoot.classList.remove("decoding"); }, 820);
+    });
+    render(parseInt(range.value, 10));
+  }
 });
