@@ -604,6 +604,8 @@ section.block{padding:52px 0 8px}
 .checkin-body{padding:22px 20px 24px}
 .checkin label{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--muted-dark);text-transform:uppercase;display:block;margin-bottom:8px}
 .checkin .row{display:flex;gap:10px;flex-wrap:wrap}
+.checkin .wallet-row{margin-top:16px}
+.checkin .wallet-row input{width:100%}
 .checkin input{
   flex:1;min-width:180px;background:#0c0a06;border:2px solid #57503c;border-radius:10px;
   color:var(--bone);font-family:"Space Mono",monospace;font-size:19px;font-weight:700;padding:13px 14px;
