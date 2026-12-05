@@ -97,20 +97,45 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  /* hero film: animated image (always moves, no autoplay gate); tap swaps to a still frame + status chip, scroll parallax */
+  /* hero film: full-sharpness video; tap toggles pause/play + status chip, scroll parallax.
+     Autoplay is forced by script and NEVER frozen by reduced-motion (owner decision). */
   var hv = document.querySelector(".hero-video");
   var hMedia = document.querySelector(".hero-media");
   var hStamp = document.querySelector(".hero-stamp");
   if (hv && hMedia) {
     var stampLive = hStamp ? hStamp.textContent : "";
     var stampPaused = stampLive.replace("Live feed", "Paused");
-    var animSrc = hv.getAttribute("src");
-    var stillSrc = "img/hero-poster.jpg?v=2";
-    var filmPaused = false;
+    var syncStamp = function () {
+      if (hStamp) hStamp.textContent = hv.paused ? stampPaused : stampLive;
+    };
+    hv.addEventListener("play", syncStamp);
+    hv.addEventListener("pause", syncStamp);
     hMedia.addEventListener("click", function () {
-      filmPaused = !filmPaused;
-      hv.setAttribute("src", filmPaused ? stillSrc : animSrc);
-      if (hStamp) hStamp.textContent = filmPaused ? stampPaused : stampLive;
+      if (hv.paused) {
+        var p = hv.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        hv.pause();
+      }
+    });
+    hv.muted = true;
+    var tryPlay = function () {
+      if (!hv.paused) return;
+      var p = hv.play();
+      if (p && p.catch) p.catch(function () {
+        var kick = function () {
+          var q = hv.play();
+          if (q && q.catch) q.catch(function () {});
+          document.removeEventListener("pointerdown", kick);
+          document.removeEventListener("touchstart", kick);
+        };
+        document.addEventListener("pointerdown", kick);
+        document.addEventListener("touchstart", kick);
+      });
+    };
+    tryPlay();
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) tryPlay();
     });
     if (!reduced) {
       var ticking = false;
