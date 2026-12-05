@@ -129,11 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  /* reduced motion: hold hero film on poster frame */
-  if (reduced && hv) {
-    hv.setAttribute("src", "img/hero-poster.jpg?v=2");
-    if (hStamp) hStamp.textContent = hStamp.textContent.replace("Live feed", "Paused");
-  }
+  /* hero film always runs: owner decision, no reduced-motion freeze on this media */
 
   /* index class explorer: buttons spotlight breach meter + swap featured grid */
   var xGrid = document.getElementById("featured-grid");
