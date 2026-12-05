@@ -104,16 +104,47 @@ document.addEventListener("DOMContentLoaded", function () {
   if (hv && hMedia) {
     var stampLive = hStamp ? hStamp.textContent : "";
     var stampPaused = stampLive.replace("Live feed", "Paused");
+    var stampTap = stampLive.replace("Live feed", "Tap to play");
+    var syncStamp = function () {
+      if (!hStamp) return;
+      hStamp.textContent = hv.paused ? (autoBlocked ? stampTap : stampPaused) : stampLive;
+    };
+    var autoBlocked = false;
+    hv.addEventListener("play", syncStamp);
+    hv.addEventListener("pause", syncStamp);
     hMedia.addEventListener("click", function () {
       if (hv.paused) {
         var p = hv.play();
         if (p && p.catch) p.catch(function () {});
-        if (hStamp) hStamp.textContent = stampLive;
       } else {
         hv.pause();
-        if (hStamp) hStamp.textContent = stampPaused;
       }
     });
+    /* force autoplay: some phone browsers block muted autoplay until a first gesture */
+    hv.muted = true;
+    var tryPlay = function () {
+      if (!hv.paused) return;
+      var p = hv.play();
+      if (p && p.catch) p.catch(function () {
+        autoBlocked = true;
+        syncStamp();
+        var kick = function () {
+          autoBlocked = false;
+          var q = hv.play();
+          if (q && q.catch) q.catch(function () {});
+          document.removeEventListener("pointerdown", kick);
+          document.removeEventListener("touchstart", kick);
+        };
+        document.addEventListener("pointerdown", kick);
+        document.addEventListener("touchstart", kick);
+      });
+    };
+    if (!reduced) {
+      tryPlay();
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) tryPlay();
+      });
+    }
     if (!reduced) {
       var ticking = false;
       var updParallax = function () {
