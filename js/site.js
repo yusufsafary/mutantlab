@@ -97,54 +97,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  /* hero film: tap toggles pause/play + status chip, scroll parallax */
+  /* hero film: animated image (always moves, no autoplay gate); tap swaps to a still frame + status chip, scroll parallax */
   var hv = document.querySelector(".hero-video");
   var hMedia = document.querySelector(".hero-media");
   var hStamp = document.querySelector(".hero-stamp");
   if (hv && hMedia) {
     var stampLive = hStamp ? hStamp.textContent : "";
     var stampPaused = stampLive.replace("Live feed", "Paused");
-    var stampTap = stampLive.replace("Live feed", "Tap to play");
-    var syncStamp = function () {
-      if (!hStamp) return;
-      hStamp.textContent = hv.paused ? (autoBlocked ? stampTap : stampPaused) : stampLive;
-    };
-    var autoBlocked = false;
-    hv.addEventListener("play", syncStamp);
-    hv.addEventListener("pause", syncStamp);
+    var animSrc = hv.getAttribute("src");
+    var stillSrc = "img/hero-poster.jpg?v=2";
+    var filmPaused = false;
     hMedia.addEventListener("click", function () {
-      if (hv.paused) {
-        var p = hv.play();
-        if (p && p.catch) p.catch(function () {});
-      } else {
-        hv.pause();
-      }
+      filmPaused = !filmPaused;
+      hv.setAttribute("src", filmPaused ? stillSrc : animSrc);
+      if (hStamp) hStamp.textContent = filmPaused ? stampPaused : stampLive;
     });
-    /* force autoplay: some phone browsers block muted autoplay until a first gesture */
-    hv.muted = true;
-    var tryPlay = function () {
-      if (!hv.paused) return;
-      var p = hv.play();
-      if (p && p.catch) p.catch(function () {
-        autoBlocked = true;
-        syncStamp();
-        var kick = function () {
-          autoBlocked = false;
-          var q = hv.play();
-          if (q && q.catch) q.catch(function () {});
-          document.removeEventListener("pointerdown", kick);
-          document.removeEventListener("touchstart", kick);
-        };
-        document.addEventListener("pointerdown", kick);
-        document.addEventListener("touchstart", kick);
-      });
-    };
-    if (!reduced) {
-      tryPlay();
-      document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) tryPlay();
-      });
-    }
     if (!reduced) {
       var ticking = false;
       var updParallax = function () {
@@ -164,8 +131,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* reduced motion: hold hero film on poster frame */
   if (reduced && hv) {
-    hv.removeAttribute("autoplay");
-    hv.pause();
+    hv.setAttribute("src", "img/hero-poster.jpg?v=2");
+    if (hStamp) hStamp.textContent = hStamp.textContent.replace("Live feed", "Paused");
   }
 
   /* index class explorer: buttons spotlight breach meter + swap featured grid */
