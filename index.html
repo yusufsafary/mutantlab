@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -121,22 +121,22 @@
         <span class="tag red">Breach meter</span>
         <span class="breach-note">CONTAINMENT STATUS · ALL 3,333 FILES · MI = MUTATION INDEX</span>
       </div>
-      <div class="breach-row">
+      <div class="breach-row" data-cls="caged">
         <div class="breach-label"><b>CAGED</b><span>1,833 · MI 01-39</span></div>
         <div class="bar"><i class="f-caged" style="--w:55%"></i></div>
         <div class="breach-pct">55%</div>
       </div>
-      <div class="breach-row">
+      <div class="breach-row" data-cls="fractured">
         <div class="breach-label"><b>FRACTURED</b><span>1,000 · MI 40-69</span></div>
         <div class="bar"><i class="f-fractured" style="--w:30%"></i></div>
         <div class="breach-pct">30%</div>
       </div>
-      <div class="breach-row">
+      <div class="breach-row" data-cls="breached">
         <div class="breach-label"><b>BREACHED</b><span>389 · MI 70-89</span></div>
         <div class="bar"><i class="f-breached" style="--w:11.7%"></i></div>
         <div class="breach-pct">11.7%</div>
       </div>
-      <div class="breach-row">
+      <div class="breach-row" data-cls="atlarge">
         <div class="breach-label"><b>AT LARGE</b><span>111 · MI 90-99</span></div>
         <div class="bar"><i class="f-atlarge" style="--w:3.3%"></i></div>
         <div class="breach-pct">3.3%</div>
@@ -205,7 +205,14 @@
       <h2 class="display">Featured <span>Specimens</span></h2>
     </div>
     <p class="sec-sub">Four files pulled from a specimen archive. Full archive lives on a Collection page.</p>
-    <div class="grid">
+    <div class="xbtns" role="group" aria-label="Class explorer">
+      <button class="xbtn active" data-explore="all">ALL</button>
+      <button class="xbtn" data-explore="caged"><span class="xdot caged"></span>CAGED</button>
+      <button class="xbtn" data-explore="fractured"><span class="xdot fractured"></span>FRACTURED</button>
+      <button class="xbtn" data-explore="breached"><span class="xdot breached"></span>BREACHED</button>
+      <button class="xbtn" data-explore="atlarge"><span class="xdot atlarge"></span>AT LARGE</button>
+    </div>
+    <div class="grid" id="featured-grid">
       <article class="card">
         <figure><img src="img/m12.jpg" width="900" height="882" alt="Breakout, a red mutant smashing out of a glass containment tube" loading="lazy"></figure>
         <div class="card-body">
@@ -250,7 +257,7 @@
   </div>
 </section>
 
-<section class="block">
+<section class="block band band-ink">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">03</span>
@@ -262,7 +269,7 @@
   </div>
 </section>
 
-<section class="block">
+<section class="block band band-acid">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">04</span>
@@ -404,6 +411,11 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=4"></script>
+<nav class="actionbar" aria-label="Quick actions">
+  <a data-page="collection" href="collection">Collection</a>
+  <a class="mid" data-page="mint" href="mint">Mint</a>
+  <a data-page="guests" href="guests">Guest List</a>
+</nav>
+<script src="js/site.js?v=5"></script>
 </body>
 </html>

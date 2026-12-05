@@ -14,6 +14,10 @@ document.addEventListener("DOMContentLoaded", function () {
     setInterval(tickClock, 1000);
   }
 
+  /* current page name, shared by menu + action bar highlight */
+  var page = window.location.pathname.split("/").pop().replace(/\.html$/, "");
+  if (!page || page === "index") page = "home";
+
   /* specimen index overlay */
   var openBtn = document.getElementById("menu-open");
   var overlay = document.getElementById("menu-overlay");
@@ -38,9 +42,6 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menuOpen) setMenu(false);
     });
-    /* current page highlight */
-    var page = window.location.pathname.split("/").pop().replace(/\.html$/, "");
-    if (!page || page === "index") page = "home";
     overlay.querySelectorAll(".m-row").forEach(function (row) {
       if (row.getAttribute("data-page") === page) {
         row.classList.add("current");
@@ -48,6 +49,14 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+
+  /* sticky action bar: current page highlight */
+  document.querySelectorAll(".actionbar a").forEach(function (a) {
+    if (a.getAttribute("data-page") === page) {
+      a.classList.add("current");
+      a.setAttribute("aria-current", "page");
+    }
+  });
 
   /* reveal on scroll + breach meter trigger (transform/opacity only) */
   var revealTargets = document.querySelectorAll(
@@ -75,6 +84,7 @@ document.addEventListener("DOMContentLoaded", function () {
     revealTargets.forEach(function (el) { el.classList.add("in"); });
   }
 
+  /* faq accordion */
   var items = document.querySelectorAll(".faq-item");
   items.forEach(function (item) {
     var q = item.querySelector(".faq-q");
@@ -87,20 +97,166 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  /* hero film: tap toggles pause/play + status chip, scroll parallax */
+  var hv = document.querySelector(".hero-video");
+  var hMedia = document.querySelector(".hero-media");
+  var hStamp = document.querySelector(".hero-stamp");
+  if (hv && hMedia) {
+    var stampLive = hStamp ? hStamp.textContent : "";
+    var stampPaused = stampLive.replace("Live feed", "Paused");
+    hMedia.addEventListener("click", function () {
+      if (hv.paused) {
+        var p = hv.play();
+        if (p && p.catch) p.catch(function () {});
+        if (hStamp) hStamp.textContent = stampLive;
+      } else {
+        hv.pause();
+        if (hStamp) hStamp.textContent = stampPaused;
+      }
+    });
+    if (!reduced) {
+      var ticking = false;
+      var updParallax = function () {
+        var r = hMedia.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) {
+          var off = Math.max(-14, Math.min(14, -r.top * 0.05));
+          hv.style.transform = "scale(1.09) translateY(" + off.toFixed(1) + "px)";
+        }
+        ticking = false;
+      };
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(updParallax); }
+      }, { passive: true });
+      updParallax();
+    }
+  }
+
+  /* reduced motion: hold hero film on poster frame */
+  if (reduced && hv) {
+    hv.removeAttribute("autoplay");
+    hv.pause();
+  }
+
+  /* index class explorer: buttons spotlight breach meter + swap featured grid */
+  var xGrid = document.getElementById("featured-grid");
+  var xBtns = document.querySelectorAll(".xbtn[data-explore]");
+  var breach = document.querySelector(".breach");
+  if (xGrid && xBtns.length) {
+    var SPECIMENS = [
+      { id: 1,  cls: "caged",     tag: "bone",   label: "Caged",     name: "Patient Zero", mi: 12, img: "img/m01.jpg", alt: "Patient Zero, purple mutant in an orange armchair holding a coffee mug", desc: "Specimen zero. Calm in a burning room, coffee in hand, zero plans to leave." },
+      { id: 2,  cls: "caged",     tag: "bone",   label: "Caged",     name: "Slime Scholar", mi: 18, img: "img/m02.jpg", alt: "Slime Scholar, green three-eyed mutant with cracked goggles and a test tube", desc: "Three eyes, cracked goggles, slime across every notebook page in Lab 09." },
+      { id: 3,  cls: "caged",     tag: "bone",   label: "Caged",     name: "Tag Runner", mi: 23, img: "img/m03.jpg", alt: "Tag Runner, blue horned mutant holding a spray can", desc: "Paints city walls faster than security cameras can blink." },
+      { id: 4,  cls: "caged",     tag: "bone",   label: "Caged",     name: "Bass Muncher", mi: 31, img: "img/m04.jpg", alt: "Bass Muncher, pink mutant with a mohawk holding a boombox", desc: "Boombox volume cracked two containment doors. Twice." },
+      { id: 5,  cls: "caged",     tag: "bone",   label: "Caged",     name: "Rooftop Riot", mi: 27, img: "img/m05.jpg", alt: "Rooftop Riot, orange one-eyed mutant jumping on a skateboard above a rooftop", desc: "Skates across rooftops at sunset. Never uses stairs, ever." },
+      { id: 6,  cls: "fractured", tag: "",       label: "Fractured", name: "Major Comet", mi: 47, img: "img/m06.jpg", alt: "Major Comet, yellow mutant astronaut floating in space with a cracked helmet", desc: "Cracked helmet, thumbs up, drifting past a ringed planet without a care." },
+      { id: 7,  cls: "fractured", tag: "",       label: "Fractured", name: "Twin Decks", mi: 52, img: "img/m07.jpg", alt: "Twin Decks, teal two-headed mutant DJ at turntables in a neon club", desc: "Two heads, one mixer. Club sets run until alarms or sunrise." },
+      { id: 8,  cls: "breached",  tag: "orange", label: "Breached",  name: "Doctor Mayhem", mi: 74, img: "img/m08.jpg", alt: "Doctor Mayhem, a purple mutant scientist holding two bubbling flasks", desc: "Senior researcher turned specimen. Still runs experiments, now on staff." },
+      { id: 9,  cls: "fractured", tag: "",       label: "Fractured", name: "Chef Chaos", mi: 58, img: "img/m09.jpg", alt: "Chef Chaos, green mutant chef flipping a flaming pan in a chaotic kitchen", desc: "Flips pans, starts fires, plates chaos. Kitchen crew refuse extra shifts." },
+      { id: 10, cls: "breached",  tag: "orange", label: "Breached",  name: "Abyssal Jelly", mi: 79, img: "img/m10.jpg", alt: "Abyssal Jelly, translucent glowing jelly mutant in a deep sea scene", desc: "Translucent drifter from a flooded sub-level. Glows brighter near gold." },
+      { id: 11, cls: "breached",  tag: "orange", label: "Breached",  name: "Amp Eater", mi: 83, img: "img/m11.jpg", alt: "Amp Eater, purple mutant rockstar smashing a guitar on a concert stage", desc: "Smashes one guitar per show. Crowds bring spares, just in case." },
+      { id: 12, cls: "atlarge",   tag: "red",    label: "At Large",  name: "Breakout", mi: 95, img: "img/m12.jpg", alt: "Breakout, a red mutant smashing out of a glass containment tube", desc: "First specimen through a shattered tube on escape night. Claws out, zero hesitation." },
+      { id: 13, cls: "fractured", tag: "",       label: "Fractured", name: "Panic Caller", mi: 61, img: "img/m13.jpg", alt: "Panic Caller, green mutant in a suit shouting into two telephones at a trading desk", desc: "Runs two phones and nine charts at once. Never sleeps on a trading day." },
+      { id: 14, cls: "fractured", tag: "",       label: "Fractured", name: "Bull Rider", mi: 66, img: "img/m14.jpg", alt: "Bull Rider, blue mutant in a suit riding a bronze bull with an open briefcase", desc: "Rides a bronze bull through night markets, briefcase open, bills flying." },
+      { id: 15, cls: "breached",  tag: "orange", label: "Breached",  name: "Vault Keeper", mi: 88, img: "img/m15.jpg", alt: "Vault Keeper, an orange mutant stacking gold bars inside a bank vault", desc: "Counts gold bars inside a laser grid. Sunglasses stay on, always." },
+      { id: 16, cls: "atlarge",   tag: "red",    label: "At Large",  name: "Broker King", mi: 99, img: "img/m16.jpg", alt: "Broker King, a purple mutant in a suit and crown on a throne of cash", desc: "Sits on a throne of cash stacks under green candles. Crown never comes off." }
+    ];
+    var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+    var cardHTML = function (sp) {
+      var tagCls = sp.tag ? "tag " + sp.tag : "tag";
+      return '<article class="card">' +
+        '<figure><img src="' + sp.img + '" width="900" height="882" alt="' + sp.alt + '" loading="lazy"></figure>' +
+        '<div class="card-body">' +
+        '<div class="card-tags"><span class="' + tagCls + '">' + sp.label + '</span></div>' +
+        '<h3>' + sp.name + '</h3>' +
+        '<span class="labid">LAB ID · ML-00' + pad2(sp.id) + '</span>' +
+        '<span class="mi">MI · ' + sp.mi + '</span>' +
+        '<p>' + sp.desc + '</p>' +
+        '</div></article>';
+    };
+    var allHTML = xGrid.innerHTML;
+    xBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        xBtns.forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        var f = b.getAttribute("data-explore");
+        if (breach) {
+          if (f === "all") {
+            breach.removeAttribute("data-spot");
+            breach.querySelectorAll(".breach-row").forEach(function (r) { r.classList.remove("spot"); });
+          } else {
+            breach.setAttribute("data-spot", f);
+            breach.querySelectorAll(".breach-row").forEach(function (r) {
+              r.classList.toggle("spot", r.getAttribute("data-cls") === f);
+            });
+          }
+        }
+        if (f === "all") {
+          xGrid.innerHTML = allHTML;
+        } else {
+          xGrid.innerHTML = SPECIMENS.filter(function (sp) { return sp.cls === f; }).map(cardHTML).join("");
+        }
+        xGrid.querySelectorAll(".card").forEach(function (c) {
+          c.classList.remove("rv");
+          c.classList.add("in");
+          c.style.transitionDelay = "";
+        });
+      });
+    });
+  }
+
+  /* collection: flip dossiers, with optional scan mode sweep first */
+  var scanToggle = document.getElementById("scan-toggle");
+  var scanOn = false;
+  if (scanToggle) {
+    scanToggle.addEventListener("click", function () {
+      scanOn = !scanOn;
+      scanToggle.setAttribute("aria-pressed", scanOn ? "true" : "false");
+      scanToggle.classList.toggle("active", scanOn);
+      scanToggle.textContent = scanOn ? "SCAN MODE: ON" : "SCAN MODE: OFF";
+    });
+  }
   var flipCards = document.querySelectorAll(".card.flip");
   flipCards.forEach(function (card) {
-    function toggle() {
-      card.classList.toggle("flipped");
+    var front = card.querySelector(".flip-front");
+    if (front && !front.querySelector(".scan-fx")) {
+      var fx = document.createElement("div");
+      fx.className = "scan-fx";
+      fx.setAttribute("aria-hidden", "true");
+      var read = document.createElement("span");
+      read.className = "scan-read";
+      read.textContent = "SCAN · MI " + card.getAttribute("data-mi");
+      fx.appendChild(read);
+      front.appendChild(fx);
     }
-    card.addEventListener("click", toggle);
+    var busy = false;
+    function flip() {
+      if (busy) return;
+      if (card.classList.contains("flipped")) {
+        card.classList.remove("flipped");
+        return;
+      }
+      if (scanOn && !reduced) {
+        busy = true;
+        card.classList.add("scanning");
+        window.setTimeout(function () {
+          card.classList.remove("scanning");
+          card.classList.add("flipped");
+          busy = false;
+        }, 900);
+      } else {
+        card.classList.add("flipped");
+      }
+    }
+    card.addEventListener("click", flip);
     card.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        toggle();
+        flip();
       }
     });
   });
 
+  /* collection: filter + sort */
   var grid = document.getElementById("specimen-grid");
   if (grid) {
     var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
@@ -137,6 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  /* guests check-in form */
   var form = document.getElementById("checkin-form");
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -198,14 +355,5 @@ document.addEventListener("DOMContentLoaded", function () {
       codeInput.focus();
     });
     keypad.appendChild(clr);
-  }
-
-  /* reduced motion: hold hero film on poster frame */
-  if (reduced) {
-    var hv = document.querySelector(".hero-video");
-    if (hv) {
-      hv.removeAttribute("autoplay");
-      hv.pause();
-    }
   }
 });

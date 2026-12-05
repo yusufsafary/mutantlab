@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
@@ -115,6 +115,7 @@
       <button class="fbtn" data-filter="breached">BREACHED</button>
       <button class="fbtn" data-filter="atlarge">AT LARGE</button>
       <button class="fbtn sort" id="sort-toggle">SORT: LAB ID</button>
+      <button class="fbtn scan" id="scan-toggle" aria-pressed="false">SCAN MODE: OFF</button>
     </div>
     <div class="grid" id="specimen-grid">
       <article class="card flip" data-class="caged" data-mi="12" data-id="1" tabindex="0" role="button" aria-label="Flip dossier for Patient Zero">
@@ -681,6 +682,11 @@
     </div>
   </div>
 </footer>
-<script src="js/site.js?v=4"></script>
+<nav class="actionbar" aria-label="Quick actions">
+  <a data-page="collection" href="collection">Collection</a>
+  <a class="mid" data-page="mint" href="mint">Mint</a>
+  <a data-page="guests" href="guests">Guest List</a>
+</nav>
+<script src="js/site.js?v=5"></script>
 </body>
 </html>
