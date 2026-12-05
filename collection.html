@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Collection · MUTANTLAB</title>
 <meta name="description" content="Sixteen sample specimen files from Mutantlab, a 3,333-piece mutant collection on Robinhood Chain. Containment status, Mutation Index scores, Lab IDs, and dossier notes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mutantlab">
+<meta property="og:title" content="Collection · MUTANTLAB">
+<meta property="og:description" content="Sixteen sample specimen files from Mutantlab, a 3,333-piece mutant collection on Robinhood Chain. Containment status, Mutation Index scores, Lab IDs, and dossier notes.">
+<meta property="og:url" content="https://yusufsafary.github.io/mutantlab/collection">
+<meta property="og:image" content="https://yusufsafary.github.io/mutantlab/img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Collection · MUTANTLAB">
+<meta name="twitter:description" content="Sixteen sample specimen files from Mutantlab, a 3,333-piece mutant collection on Robinhood Chain. Containment status, Mutation Index scores, Lab IDs, and dossier notes.">
+<meta name="twitter:image" content="https://yusufsafary.github.io/mutantlab/img/banner.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 
@@ -105,9 +115,52 @@
   </div>
 </section>
 
+<section class="block" id="decoder">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><span class="tag red">Lab instrument · Live</span><h2 class="display">MI <span>Decoder</span></h2></div>
+    <p class="sec-sub">Every file carries one Mutation Index from 01 to 99. Dial any score and a decoder reads out a class, a band, and a sample file Lab 09 would pull for that score.</p>
+    <div class="decoder">
+      <div class="console-bar">
+        <span class="cdot r"></span><span class="cdot a"></span><span class="cdot g"></span>
+        <span class="console-title">MUTATION INDEX DECODER · LAB 09</span>
+        <span class="console-status" id="dec-status">READY</span>
+      </div>
+      <div class="decoder-body">
+        <div class="dec-top">
+          <div class="dec-read">
+            <span class="dec-read-label">MUTATION INDEX</span>
+            <span class="dec-num" id="dec-num">95</span>
+          </div>
+          <div class="dec-out">
+            <span class="dec-class" id="dec-class">AT LARGE</span>
+            <span class="dec-band" id="dec-band">BAND MI 90-99 · GEN-0 FIRST OUT</span>
+            <div class="dec-stats">
+              <span id="dec-count">111 FILES</span>
+              <span id="dec-share">3.3% OF ARCHIVE</span>
+            </div>
+          </div>
+          <figure class="dec-sample">
+            <img id="dec-img" src="img/m12.jpg" width="900" height="882" alt="Sample specimen for decoded class">
+            <figcaption><b id="dec-name">Breakout</b><span id="dec-labid">ML-0012 · MI 95</span></figcaption>
+          </figure>
+        </div>
+        <div class="mi-strip" id="mi-strip" role="presentation"></div>
+        <div class="mi-scale" aria-hidden="true"><span>01</span><span>40</span><span>70</span><span>90</span><span>99</span></div>
+        <div class="dec-controls">
+          <label class="dec-slider-label" for="mi-range">SET MUTATION INDEX</label>
+          <input type="range" id="mi-range" min="1" max="99" step="1" value="95" aria-describedby="dec-verdict">
+          <button type="button" class="dec-btn" id="dec-btn">RUN DECODE</button>
+        </div>
+        <p class="dec-verdict" id="dec-verdict">GEN-0 First Out file. Hand-finished, densest scenes in archive. Approach with a full dossier.</p>
+        <div class="dec-scan" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-no">01</span><span class="tag">Files ML-0001 to ML-0016</span><h2 class="display">Sample <span>Specimens</span></h2></div>
+    <div class="sec-head"><span class="sec-no">02</span><span class="tag">Files ML-0001 to ML-0016</span><h2 class="display">Sample <span>Specimens</span></h2></div>
     <div class="controls">
       <button class="fbtn active" data-filter="all">ALL</button>
       <button class="fbtn" data-filter="caged">CAGED</button>
@@ -606,7 +659,8 @@
 
 <footer class="site">
   <div class="wrap">
-    <div class="footer-grid">
+    <div class="foot-giant" aria-hidden="true">MUTANT<span>LAB</span></div>
+      <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="./" aria-label="Mutantlab home">
           <svg class="logo-svg" viewBox="0 0 278 60" aria-hidden="true" focusable="false">
@@ -687,6 +741,6 @@
   <a class="mid" data-page="mint" href="mint">Mint</a>
   <a data-page="guests" href="guests">Guest List</a>
 </nav>
-<script src="js/site.js?v=9"></script>
+<script src="js/site.js?v=10"></script>
 </body>
 </html>
