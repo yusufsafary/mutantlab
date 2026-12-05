@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guest List · MUTANTLAB</title>
-<meta name="description" content="Mutantlab Guest List check-in. Enter an invitation code. Check-in opens soon; codes are not yet issued.">
+<meta name="description" content="Mutantlab Guest List check-in. Check-in is open. Enter an invitation code plus a wallet address to lock a seat.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mutantlab">
 <meta property="og:title" content="Guest List · MUTANTLAB">
-<meta property="og:description" content="Mutantlab Guest List check-in. Enter an invitation code. Check-in opens soon; codes are not yet issued.">
+<meta property="og:description" content="Mutantlab Guest List check-in. Check-in is open. Enter an invitation code plus a wallet address to lock a seat.">
 <meta property="og:url" content="https://mutantlab.fun/guests">
 <meta property="og:image" content="https://mutantlab.fun/img/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guest List · MUTANTLAB">
-<meta name="twitter:description" content="Mutantlab Guest List check-in. Enter an invitation code. Check-in opens soon; codes are not yet issued.">
+<meta name="twitter:description" content="Mutantlab Guest List check-in. Check-in is open. Enter an invitation code plus a wallet address to lock a seat.">
 <meta name="twitter:image" content="https://mutantlab.fun/img/banner.jpg">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -100,7 +100,7 @@
   <div class="prose">
     <span class="tag purple">Guest List</span>
     <h1>Guest <span>List</span></h1>
-    <p class="lede">You received an invitation. Enter your code to check in.</p>
+    <p class="lede">You received an invitation. Enter your code plus a wallet address to lock a seat.</p>
   </div>
 </div>
 
@@ -110,23 +110,27 @@
       <div class="console-bar">
         <span class="cdot r"></span><span class="cdot a"></span><span class="cdot g"></span>
         <span class="console-title">CHECK-IN TERMINAL · LAB 09</span>
-        <span class="console-status">STANDBY</span>
+        <span class="console-status">OPEN</span>
       </div>
       <div class="checkin-body">
         <label for="code">Invitation code</label>
         <div class="row">
-          <input id="code" name="code" type="text" placeholder="ML-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="12">
+          <input id="code" name="code" type="text" placeholder="MUTANT-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="16">
           <button type="submit">Check In</button>
+        </div>
+        <div class="wallet-row">
+          <label for="wallet">Wallet address</label>
+          <input id="wallet" name="wallet" type="text" placeholder="0x..." autocomplete="off" spellcheck="false" maxlength="42">
         </div>
         <div class="keypad" id="keypad" aria-label="Code keypad"></div>
         <div class="form-status" id="checkin-status" role="status"></div>
-        <p class="form-note">One code admits one guest. Codes are single-use. Check-in opens soon, and codes are not yet issued. Read <a href="mint">how Guest List works</a> for snapshot and eligibility rules.</p>
+        <p class="form-note">One code admits one guest. Codes are single-use, and one wallet holds one seat. Check-in is open now: codes go out via X and partner communities. First 333 check-ins stand as GTD candidates; every later seat stands as WL. A snapshot confirms final standing before mint day. Read <a href="mint">how Guest List works</a> for snapshot and eligibility rules.</p>
       </div>
     </form>
     <div class="anatomy" aria-label="Invitation code anatomy">
       <span class="anatomy-title">CODE ANATOMY · READ A CODE IN THREE PARTS</span>
       <div class="anatomy-parts">
-        <div class="anatomy-part"><b>ML</b><span>LAB PREFIX · MARKS AN OFFICIAL LAB 09 CODE</span></div>
+        <div class="anatomy-part"><b>MUTANT</b><span>LAB PREFIX · MARKS AN OFFICIAL LAB 09 CODE</span></div>
         <div class="anatomy-part"><b>XXXX</b><span>GUEST BLOCK · FOUR SIGNS, ONE GUEST</span></div>
         <div class="anatomy-part"><b>XXXX</b><span>SEAT BLOCK · LOCKS A CHECK-IN TO ONE SEAT</span></div>
       </div>
@@ -221,6 +225,6 @@
   <a class="mid" data-page="mint" href="mint">Mint</a>
   <a data-page="guests" href="guests">Guest List</a>
 </nav>
-<script src="js/site.js?v=10"></script>
+<script src="js/site.js?v=11"></script>
 </body>
 </html>
