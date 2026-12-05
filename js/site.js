@@ -313,7 +313,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* guests check-in form: live registry via mutantlab-checkin worker */
-  var CHECKIN_API = "https://mutantlab-checkin.houseartbase.workers.dev";
+  var CHECKIN_API = "https://mutantlab-checkin.pages.dev";
   var form = document.getElementById("checkin-form");
   if (form) {
     form.addEventListener("submit", function (e) {
