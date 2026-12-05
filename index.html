@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
@@ -49,12 +49,59 @@
     </div>
     <div class="facts">
       <div class="fact"><strong>3,333</strong><span>Total supply</span></div>
-      <div class="fact"><strong>4</strong><span>Mutation classes</span></div>
-      <div class="fact"><strong>111</strong><span>GEN-0 Primordials</span></div>
+      <div class="fact"><strong>4</strong><span>Containment classes</span></div>
+      <div class="fact"><strong>111</strong><span>GEN-0 First Out</span></div>
       <div class="fact"><strong>12</strong><span>Escape worlds</span></div>
+    </div>
+    <div class="breach">
+      <div class="breach-head">
+        <span class="tag red">Breach meter</span>
+        <span class="breach-note">CONTAINMENT STATUS · ALL 3,333 FILES · MI = MUTATION INDEX</span>
+      </div>
+      <div class="breach-row">
+        <div class="breach-label"><b>CAGED</b><span>1,833 · MI 01-39</span></div>
+        <div class="bar"><i class="f-caged" style="--w:55%"></i></div>
+        <div class="breach-pct">55%</div>
+      </div>
+      <div class="breach-row">
+        <div class="breach-label"><b>FRACTURED</b><span>1,000 · MI 40-69</span></div>
+        <div class="bar"><i class="f-fractured" style="--w:30%"></i></div>
+        <div class="breach-pct">30%</div>
+      </div>
+      <div class="breach-row">
+        <div class="breach-label"><b>BREACHED</b><span>389 · MI 70-89</span></div>
+        <div class="bar"><i class="f-breached" style="--w:11.7%"></i></div>
+        <div class="breach-pct">11.7%</div>
+      </div>
+      <div class="breach-row">
+        <div class="breach-label"><b>AT LARGE</b><span>111 · MI 90-99</span></div>
+        <div class="bar"><i class="f-atlarge" style="--w:3.3%"></i></div>
+        <div class="breach-pct">3.3%</div>
+      </div>
     </div>
   </div>
 </section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span>ALERT · ML-0012 BREAKOUT · CONTAINMENT LOST</span><span class="sep">///</span>
+      <span>ALERT · ML-0016 BROKER KING · MI 99 · DO NOT APPROACH</span><span class="sep">///</span>
+      <span>ALERT · ML-0001 PATIENT ZERO · LAST SEEN NEAR A COFFEE MACHINE</span><span class="sep">///</span>
+      <span>ALERT · ML-0010 ABYSSAL JELLY · SUB-LEVEL FLOODING UNRESOLVED</span><span class="sep">///</span>
+      <span>ALERT · ML-0008 DOCTOR MAYHEM · NOW RUNNING EXPERIMENTS AS STAFF</span><span class="sep">///</span>
+      <span>ALERT · ML-0015 VAULT KEEPER · GOLD COUNT UNVERIFIED</span><span class="sep">///</span>
+    </div>
+    <div class="ticker-group">
+      <span>ALERT · ML-0012 BREAKOUT · CONTAINMENT LOST</span><span class="sep">///</span>
+      <span>ALERT · ML-0016 BROKER KING · MI 99 · DO NOT APPROACH</span><span class="sep">///</span>
+      <span>ALERT · ML-0001 PATIENT ZERO · LAST SEEN NEAR A COFFEE MACHINE</span><span class="sep">///</span>
+      <span>ALERT · ML-0010 ABYSSAL JELLY · SUB-LEVEL FLOODING UNRESOLVED</span><span class="sep">///</span>
+      <span>ALERT · ML-0008 DOCTOR MAYHEM · NOW RUNNING EXPERIMENTS AS STAFF</span><span class="sep">///</span>
+      <span>ALERT · ML-0015 VAULT KEEPER · GOLD COUNT UNVERIFIED</span><span class="sep">///</span>
+    </div>
+  </div>
+</div>
 
 <div class="hazard"></div>
 
@@ -97,36 +144,40 @@
       <article class="card">
         <figure><img src="img/m12.jpg" width="900" height="882" alt="Breakout, a red mutant smashing out of a glass containment tube" loading="lazy"></figure>
         <div class="card-body">
-          <div class="card-tags"><span class="tag red">Legendary</span></div>
+          <div class="card-tags"><span class="tag red">At Large</span></div>
           <h3>Breakout</h3>
           <span class="labid">LAB ID · ML-0012</span>
+          <span class="mi">MI · 95</span>
           <p>First specimen through a shattered tube on escape night. Claws out, zero hesitation.</p>
         </div>
       </article>
       <article class="card">
         <figure><img src="img/m16.jpg" width="900" height="882" alt="Broker King, a purple mutant in a suit and crown on a throne of cash" loading="lazy"></figure>
         <div class="card-body">
-          <div class="card-tags"><span class="tag red">Legendary</span></div>
+          <div class="card-tags"><span class="tag red">At Large</span></div>
           <h3>Broker King</h3>
           <span class="labid">LAB ID · ML-0016</span>
+          <span class="mi">MI · 99</span>
           <p>Sits on a throne of cash stacks under green candles. Crown never comes off.</p>
         </div>
       </article>
       <article class="card">
         <figure><img src="img/m08.jpg" width="900" height="882" alt="Doctor Mayhem, a purple mutant scientist holding two bubbling flasks" loading="lazy"></figure>
         <div class="card-body">
-          <div class="card-tags"><span class="tag amber">Radioactive</span></div>
+          <div class="card-tags"><span class="tag orange">Breached</span></div>
           <h3>Doctor Mayhem</h3>
           <span class="labid">LAB ID · ML-0008</span>
+          <span class="mi">MI · 74</span>
           <p>Senior researcher turned specimen. Still runs experiments, now on staff.</p>
         </div>
       </article>
       <article class="card">
         <figure><img src="img/m15.jpg" width="900" height="900" alt="Vault Keeper, an orange mutant stacking gold bars inside a bank vault" loading="lazy"></figure>
         <div class="card-body">
-          <div class="card-tags"><span class="tag amber">Radioactive</span></div>
+          <div class="card-tags"><span class="tag orange">Breached</span></div>
           <h3>Vault Keeper</h3>
           <span class="labid">LAB ID · ML-0015</span>
+          <span class="mi">MI · 88</span>
           <p>Counts gold bars inside a laser grid. Sunglasses stay on, always.</p>
         </div>
       </article>
@@ -149,30 +200,30 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Trait system</span>
-      <h2 class="display">Mutation <span>Classes</span></h2>
+      <h2 class="display">Containment <span>Status</span></h2>
     </div>
-    <p class="sec-sub">Every specimen carries a mutation class. Class sets scene depth, trait rarity, and dossier weight across all 3,333 files.</p>
+    <p class="sec-sub">Every specimen carries a containment status plus a Mutation Index from 01 to 99. Status sets scene depth, trait rarity, and dossier weight across all 3,333 files.</p>
     <div class="class-rows">
       <div class="class-row">
-        <h3>Common</h3><span class="count">1,833 / 3,333</span>
+        <h3>Caged</h3><span class="count">1,833 / 3,333 · MI 01-39</span>
         <p>Clean sticker scenes, standard traits, bright aura work.</p>
       </div>
       <div class="class-row">
-        <h3>Mutated</h3><span class="count">1,000 / 3,333</span>
+        <h3>Fractured</h3><span class="count">1,000 / 3,333 · MI 40-69</span>
         <p>Full scenes plus one rare trait in every file.</p>
       </div>
       <div class="class-row">
-        <h3>Radioactive</h3><span class="count">389 / 3,333</span>
+        <h3>Breached</h3><span class="count">389 / 3,333 · MI 70-89</span>
         <p>Cinematic scenes, glowing effects, two or more rare traits.</p>
       </div>
       <div class="class-row">
-        <h3>Legendary</h3><span class="count">111 / 3,333</span>
-        <p>GEN-0 Primordials. Densest scenes in a whole archive, finished one by one, by hand.</p>
+        <h3>At Large</h3><span class="count">111 / 3,333 · MI 90-99</span>
+        <p>GEN-0 First Out group. Densest scenes in a whole archive, finished one by one, by hand.</p>
       </div>
     </div>
     <div class="emblem-strip">
       <img src="img/emblem.png" width="110" height="110" alt="Mutantlab hex badge emblem with a flask">
-      <p><b>One signature on every specimen.</b> Giant eyes, a fang grin, a glowing specimen tag, plus a pixel-lab M mark hidden inside every artwork, from Common stickers up to GEN-0 Primordials.</p>
+      <p><b>One signature on every specimen.</b> Giant eyes, a fang grin, a glowing specimen tag, plus a pixel-lab M mark hidden inside every artwork, from Caged stickers up to GEN-0 First Out files.</p>
     </div>
   </div>
 </section>
@@ -185,7 +236,7 @@
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false">What is Mutantlab?<span class="plus">+</span></button>
-      <div class="faq-a">A 3,333-piece NFT collection on Robinhood Chain. Every piece is a mutant specimen with a unique Lab ID, a mutation class, and a dossier file.</div>
+      <div class="faq-a">A 3,333-piece NFT collection on Robinhood Chain. Every piece is a mutant specimen with a unique Lab ID, a containment status, a Mutation Index score, and a dossier file.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false">When does mint open?<span class="plus">+</span></button>
@@ -252,6 +303,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=1"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>
