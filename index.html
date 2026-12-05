@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -32,22 +32,30 @@
 </header>
 
 <section class="hero">
-  <div class="hero-art">
-    <img src="img/banner.jpg" width="1920" height="640" alt="Five mutants bursting out of a dark laboratory, glass and green slime flying">
+  <div class="hero-layout">
+    <div class="hero-media">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="img/banner.jpg" aria-label="Specimen wall film: nine mutants flicker behind glass while a containment breach spreads across ML-0012">
+        <source src="video/hero.webm" type="video/webm">
+        <source src="video/hero.mp4" type="video/mp4">
+      </video>
+      <span class="hero-stamp tag red">Live feed · Wall 09</span>
+    </div>
+    <div class="wrap hero-copy">
+      <div class="chip-row">
+        <span class="tag">Drop opens soon</span>
+        <span class="tag purple">Date announced soon</span>
+        <span class="tag bone">Robinhood Chain</span>
+      </div>
+      <h1 class="display">MUTANT<span>LAB</span></h1>
+      <p class="hero-pitch"><b>3,333 mutants</b> broke out of one lab in one night. Every cage open. Every specimen loose, tagged, and roaming Robinhood Chain.</p>
+      <div class="hero-actions">
+        <a class="btn" href="collection">View Collection</a>
+        <a class="btn ghost" href="mint">Mint Phases</a>
+      </div>
+    </div>
   </div>
-  <div class="wrap hero-copy">
-    <div class="chip-row">
-      <span class="tag">Drop opens soon</span>
-      <span class="tag purple">Date announced soon</span>
-      <span class="tag bone">Robinhood Chain</span>
-    </div>
-    <h1 class="display">MUTANT<span>LAB</span></h1>
-    <p class="hero-pitch"><b>3,333 mutants</b> broke out of one lab in one night. Every cage open. Every specimen loose, tagged, and roaming Robinhood Chain.</p>
-    <div class="hero-actions">
-      <a class="btn" href="collection">View Collection</a>
-      <a class="btn ghost" href="mint">Mint Phases</a>
-    </div>
-    <div class="facts">
+  <div class="wrap hero-lower">
+<div class="facts">
       <div class="fact"><strong>3,333</strong><span>Total supply</span></div>
       <div class="fact"><strong>4</strong><span>Containment classes</span></div>
       <div class="fact"><strong>111</strong><span>GEN-0 First Out</span></div>
@@ -108,6 +116,7 @@
 <section class="block" id="drop">
   <div class="wrap">
     <div class="sec-head">
+      <span class="sec-no">01</span>
       <span class="tag">Specimen release schedule</span>
       <h2 class="display">Drop <span>Phases</span></h2>
     </div>
@@ -136,6 +145,7 @@
 <section class="block">
   <div class="wrap">
     <div class="sec-head">
+      <span class="sec-no">02</span>
       <span class="tag red">Class file · High value</span>
       <h2 class="display">Featured <span>Specimens</span></h2>
     </div>
@@ -188,6 +198,7 @@
 <section class="block">
   <div class="wrap">
     <div class="sec-head">
+      <span class="sec-no">03</span>
       <span class="tag purple">Case file 09</span>
       <h2 class="display">One Lab. <span>One Night.</span></h2>
     </div>
@@ -199,6 +210,7 @@
 <section class="block">
   <div class="wrap">
     <div class="sec-head">
+      <span class="sec-no">04</span>
       <span class="tag">Trait system</span>
       <h2 class="display">Containment <span>Status</span></h2>
     </div>
@@ -231,6 +243,7 @@
 <section class="block">
   <div class="wrap">
     <div class="sec-head">
+      <span class="sec-no">05</span>
       <span class="tag bone">Quick answers</span>
       <h2 class="display">FAQ</h2>
     </div>
@@ -303,6 +316,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>

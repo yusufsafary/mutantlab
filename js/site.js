@@ -83,4 +83,63 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+
+  /* guests keypad terminal: ML-XXXX-XXXX formatting, shared by typing and keys */
+  var codeInput = document.getElementById("code");
+  function formatCode(raw) {
+    var clean = (raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10);
+    var out = clean.slice(0, 2);
+    if (clean.length > 2) out += "-" + clean.slice(2, 6);
+    if (clean.length > 6) out += "-" + clean.slice(6, 10);
+    return out;
+  }
+  if (codeInput) {
+    codeInput.addEventListener("input", function () {
+      codeInput.value = formatCode(codeInput.value);
+    });
+  }
+  var keypad = document.getElementById("keypad");
+  if (keypad && codeInput) {
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
+    chars.forEach(function (ch) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "key";
+      b.textContent = ch;
+      b.setAttribute("aria-label", "Type " + ch);
+      b.addEventListener("click", function () {
+        codeInput.value = formatCode(codeInput.value + ch);
+        codeInput.focus();
+      });
+      keypad.appendChild(b);
+    });
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "key wide";
+    del.textContent = "DELETE";
+    del.addEventListener("click", function () {
+      var clean = codeInput.value.replace(/[^A-Z0-9]/g, "").slice(0, -1);
+      codeInput.value = formatCode(clean);
+      codeInput.focus();
+    });
+    keypad.appendChild(del);
+    var clr = document.createElement("button");
+    clr.type = "button";
+    clr.className = "key wide";
+    clr.textContent = "CLEAR";
+    clr.addEventListener("click", function () {
+      codeInput.value = "";
+      codeInput.focus();
+    });
+    keypad.appendChild(clr);
+  }
+
+  /* reduced motion: hold hero film on poster frame */
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var hv = document.querySelector(".hero-video");
+    if (hv) {
+      hv.removeAttribute("autoplay");
+      hv.pause();
+    }
+  }
 });

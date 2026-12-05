@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -42,13 +42,21 @@
 <section class="block" style="padding-top:22px">
   <div class="wrap">
     <form class="checkin" id="checkin-form" novalidate>
-      <label for="code">Invitation code</label>
-      <div class="row">
-        <input id="code" name="code" type="text" placeholder="ML-XXXX-XXXX" autocomplete="off" spellcheck="false">
-        <button type="submit">Check In</button>
+      <div class="console-bar">
+        <span class="cdot r"></span><span class="cdot a"></span><span class="cdot g"></span>
+        <span class="console-title">CHECK-IN TERMINAL · LAB 09</span>
+        <span class="console-status">STANDBY</span>
       </div>
-      <div class="form-status" id="checkin-status" role="status"></div>
-      <p class="form-note">One code admits one guest. Codes are single-use. Check-in opens soon, and codes are not yet issued. Read <a href="mint">how Guest List works</a> for snapshot and eligibility rules.</p>
+      <div class="checkin-body">
+        <label for="code">Invitation code</label>
+        <div class="row">
+          <input id="code" name="code" type="text" placeholder="ML-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="12">
+          <button type="submit">Check In</button>
+        </div>
+        <div class="keypad" id="keypad" aria-label="Code keypad"></div>
+        <div class="form-status" id="checkin-status" role="status"></div>
+        <p class="form-note">One code admits one guest. Codes are single-use. Check-in opens soon, and codes are not yet issued. Read <a href="mint">how Guest List works</a> for snapshot and eligibility rules.</p>
+      </div>
     </form>
   </div>
 </section>
@@ -99,6 +107,6 @@
     </div>
   </div>
 </footer>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>
