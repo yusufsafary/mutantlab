@@ -12,7 +12,7 @@ Mint venue: OpenSea. Official profile, live now: https://opensea.io/mutant-lab. 
 
 Official X account: https://x.com/mutantlabrh (@mutantlabrh). Announcements land on X first.
 
-Access: Guest List invitation codes, issued via X and partner communities. Check-in is open on a Guest List page at mutantlab.fun/guests. One code admits one guest, and one wallet holds one seat. First 333 check-ins stand as GTD candidates; a pre-mint snapshot confirms final GTD standing, and every later seat stands as WL.
+Access: Guest List invitation codes, issued via X and partner communities. Check-in is open on a Guest List page at mutantlab.fun/guests. One code admits one guest, and one wallet holds one seat. GTD check-in closed at 125 seats; check-in reopened for WL phase, and every new seat stands as WL. A pre-mint snapshot confirms final standing.
 
 Status: pre-launch. Drop date announced soon. Contract address and a collection mint link publish on drop day via mutantlab.fun and X only. No address is valid before announcement day.
 
