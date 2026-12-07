@@ -1,0 +1,83 @@
+{
+  "name": "Mutant Lab",
+  "description": "Archive and registry for 3,333 mutant specimens held in containment on Robinhood Chain. Every specimen is accessioned on entry, examined, and graded by Mutation Index, MI 01 to MI 99, before filing under CAGED, FRACTURED, BREACHED, or AT LARGE. Registry office: Lab 09.",
+  "stages": [
+    {
+      "name": "GTD",
+      "description": "Guaranteed allocation for registered holders. Free plus gas.",
+      "uuid": "09fa1f48-15ec-4199-bc81-49571db16406",
+      "isPublic": false,
+      "allowListURI": "https://mutantlab.fun/data/allowlist-gtd.json?v=4",
+      "mintPrice": 0,
+      "maxTotalMintableByWallet": 1,
+      "maxTokenSupplyForStage": 333,
+      "startTime": 1796644800,
+      "endTime": 1796742000,
+      "feeBps": 0
+    },
+    {
+      "name": "Community Partner",
+      "description": "Allocation for partner communities. Free plus gas.",
+      "uuid": "2bebf0df-cd1b-49ff-b295-6217aa1d9707",
+      "isPublic": false,
+      "allowListURI": "https://mutantlab.fun/data/allowlist-partner.json?v=4",
+      "mintPrice": 0,
+      "maxTotalMintableByWallet": 1,
+      "maxTokenSupplyForStage": 533,
+      "startTime": 1796644800,
+      "endTime": 1796742000,
+      "feeBps": 0
+    },
+    {
+      "name": "WL FCFS 1",
+      "description": "Whitelist first come, first served. 0.0001 ETH plus gas.",
+      "uuid": "f0e94f9d-13b7-4f25-bac2-1a715f439988",
+      "isPublic": false,
+      "allowListURI": "https://mutantlab.fun/data/allowlist-wl1.json?v=4",
+      "mintPrice": 100000000000000,
+      "maxTotalMintableByWallet": 1,
+      "maxTokenSupplyForStage": 1833,
+      "startTime": 1796648400,
+      "endTime": 1796742000,
+      "feeBps": 1000
+    },
+    {
+      "name": "WL FCFS 2",
+      "description": "Whitelist first come, first served. 0.0001 ETH plus gas.",
+      "uuid": "6ae06aaa-0290-448f-9825-bf59d4594994",
+      "isPublic": false,
+      "allowListURI": "https://mutantlab.fun/data/allowlist-wl2.json?v=4",
+      "mintPrice": 100000000000000,
+      "maxTotalMintableByWallet": 1,
+      "maxTokenSupplyForStage": 1833,
+      "startTime": 1796648400,
+      "endTime": 1796742000,
+      "feeBps": 1000
+    },
+    {
+      "name": "WL FCFS 3",
+      "description": "Whitelist first come, first served. 0.0001 ETH plus gas.",
+      "uuid": "ea6e7d17-b7bc-4216-aca4-7602ffdc2562",
+      "isPublic": false,
+      "allowListURI": "https://mutantlab.fun/data/allowlist-wl3.json?v=4",
+      "mintPrice": 100000000000000,
+      "maxTotalMintableByWallet": 1,
+      "maxTokenSupplyForStage": 1833,
+      "startTime": 1796648400,
+      "endTime": 1796742000,
+      "feeBps": 1000
+    },
+    {
+      "name": "Public",
+      "description": "Open public mint. 0.0022 ETH plus gas.",
+      "uuid": "0c8aa01e-723a-408b-b915-7ed65e457f15",
+      "isPublic": true,
+      "mintPrice": 2200000000000000,
+      "maxTotalMintableByWallet": 1,
+      "maxTokenSupplyForStage": 3333,
+      "startTime": 1796655600,
+      "endTime": 1796742000,
+      "feeBps": 1000
+    }
+  ]
+}
