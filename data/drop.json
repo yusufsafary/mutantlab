@@ -27,6 +27,31 @@
    "startTime": 1796644800,
    "endTime": 1796742000,
    "feeBps": 0
+  },
+  {
+   "name": "WL",
+   "description": "Whitelist first come, first served. 0.0001 ETH plus gas.",
+   "uuid": "2b751f91-a5c3-4c3e-ad09-d26891f01ab1",
+   "isPublic": false,
+   "allowListURI": "https://mutantlab.fun/data/allowlist.json",
+   "mintPrice": 100000000000000,
+   "maxTotalMintableByWallet": 1,
+   "maxTokenSupplyForStage": 1833,
+   "startTime": 1796648400,
+   "endTime": 1796742000,
+   "feeBps": 1000
+  },
+  {
+   "name": "Public",
+   "description": "Open public mint. 0.0022 ETH plus gas.",
+   "uuid": "0c8aa01e-723a-408b-b915-7ed65e457f15",
+   "isPublic": true,
+   "mintPrice": 2200000000000000,
+   "maxTotalMintableByWallet": 1,
+   "maxTokenSupplyForStage": 3333,
+   "startTime": 1796655600,
+   "endTime": 1796742000,
+   "feeBps": 1000
   }
  ]
 }
