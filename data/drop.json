@@ -1,0 +1,32 @@
+{
+ "name": "Mutant Lab",
+ "description": "Archive and registry for 3,333 mutant specimens held in containment on Robinhood Chain. Every specimen is accessioned on entry, examined, and graded by Mutation Index, MI 01 to MI 99, before filing under CAGED, FRACTURED, BREACHED, or AT LARGE. Registry office: Lab 09.",
+ "stages": [
+  {
+   "name": "GTD",
+   "description": "Guaranteed allocation for registered holders. Free plus gas.",
+   "uuid": "02559d7d-c125-4a75-ada7-b4bda359cb6f",
+   "isPublic": false,
+   "allowListURI": "https://mutantlab.fun/data/allowlist.json",
+   "mintPrice": 0,
+   "maxTotalMintableByWallet": 1,
+   "maxTokenSupplyForStage": 333,
+   "startTime": 1796644800,
+   "endTime": 1796742000,
+   "feeBps": 0
+  },
+  {
+   "name": "Community Partner",
+   "description": "Allocation for partner communities. Free plus gas.",
+   "uuid": "b6257bf6-5ed8-42f1-8556-c135d4575c8b",
+   "isPublic": false,
+   "allowListURI": "https://mutantlab.fun/data/allowlist.json",
+   "mintPrice": 0,
+   "maxTotalMintableByWallet": 1,
+   "maxTokenSupplyForStage": 533,
+   "startTime": 1796644800,
+   "endTime": 1796742000,
+   "feeBps": 0
+  }
+ ]
+}
