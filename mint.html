@@ -100,7 +100,7 @@
   <div class="prose">
     <span class="tag">Drop opens on OpenSea · Date announced soon</span>
     <h1>Mint <span>Phases</span></h1>
-    <p class="lede">One drop, three phases, 3,333 specimens. Every phase mints first come, first served until phase supply runs out. Mint runs on OpenSea via SeaDrop on Robinhood Chain. Collection page goes live on drop day.</p>
+    <p class="lede">One drop, three phases, 3,333 specimens. Every phase mints first come, first served until phase supply runs out. Mint runs on OpenSea via SeaDrop on Robinhood Chain. Collection is live on OpenSea now, and a mint desk on this page serves GTD and Community Partner holders directly.</p>
   </div>
 </div>
 
@@ -125,7 +125,7 @@
       <div class="drop-row">
         <h3><span class="lamp purple"></span>PARTNER <small>COMMUNITY</small></h3>
         <div class="drop-price">FREE + GAS</div>
-        <p class="drop-meta">200 spots · Max 1 per wallet · Reserved for partner communities, recorded case by case · Opens alongside WL</p>
+        <p class="drop-meta">200 spots · Max 1 per wallet · Reserved for partner communities, recorded case by case · Opens alongside GTD</p>
       </div>
       <div class="drop-row">
         <h3><span class="lamp acid"></span>PUBLIC <small>OPEN SALE</small></h3>
@@ -140,6 +140,34 @@
   </div>
 </section>
 
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="drop-panel console" id="mintDesk">
+      <div class="console-bar">
+        <span class="cdot r"></span><span class="cdot a"></span><span class="cdot g"></span>
+        <span class="console-title">LAB 09 · MINT DESK</span>
+        <span class="console-status">GTD + PARTNER · 12:00 UTC</span>
+      </div>
+      <div style="padding:18px 20px">
+        <p class="drop-meta" id="mintStatus">Connect a wallet holding a GTD or Community Partner spot. Minting runs through SeaDrop on Robinhood Chain and lands in OpenSea collection.</p>
+        <div class="hero-actions" style="margin-top:12px">
+          <button class="btn" id="mintConnect" type="button">Connect Wallet</button>
+        </div>
+        <div id="mintStageBox" style="display:none;margin-top:14px">
+          <p class="drop-meta" id="mintStage"></p>
+          <div class="hero-actions" style="margin-top:10px;gap:10px;align-items:center">
+            <label class="drop-meta" for="mintQty">Qty</label>
+            <input id="mintQty" type="number" min="1" value="1" style="width:72px">
+            <button class="btn" id="mintGo" type="button">Mint</button>
+          </div>
+        </div>
+        <p class="drop-meta" id="mintResult" style="margin-top:12px"></p>
+        <p class="drop-note"><b>Stay safe:</b> official mint runs on this page and on OpenSea only. Any other page asking for a mint is fake.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block band band-purple">
   <div class="wrap">
     <div class="sec-head"><span class="sec-no">02</span><span class="tag purple">Guest List</span><h2 class="display">How Guest List <span>Works</span></h2></div>
@@ -148,7 +176,7 @@
       <div class="step"><span class="n">01</span><h3>Get a Code</h3><p>Invitation codes drop via X and partner communities. One code admits one guest, and each code works once.</p></div>
       <div class="step"><span class="n">02</span><h3>Check In</h3><p>Enter your code on Guest List page. Check-in confirms a seat before snapshot time.</p></div>
       <div class="step"><span class="n">03</span><h3>Snapshot</h3><p>Eligibility locks at snapshot. A Guest List seat alone does not guarantee a mint; GTD spots go to snapshot holders first.</p></div>
-      <div class="step"><span class="n">04</span><h3>Mint Day</h3><p>GTD opens first on OpenSea, Partner and WL follow for invited holders, Public closes a drop. Official mint links appear here and on X on drop day.</p></div>
+      <div class="step"><span class="n">04</span><h3>Mint Day</h3><p>GTD and Community Partner open first at 12:00 UTC, WL follows at 13:00 UTC, Public closes a drop at 15:00 UTC. Mint from a desk on this page or on OpenSea.</p></div>
     </div>
     <div class="hero-actions">
       <a class="btn" href="guests">Open Guest List Check-In</a>
@@ -173,7 +201,7 @@
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false">Where do I mint?<span class="plus">+</span></button>
-      <div class="faq-a">On OpenSea. Mint runs via SeaDrop on Robinhood Chain, and an official link appears here and on X on drop day only.</div>
+      <div class="faq-a">On OpenSea, and from a mint desk on Mint page here. Mint runs via SeaDrop on Robinhood Chain. Any mint link outside this site and OpenSea is fake.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false">When is drop day?<span class="plus">+</span></button>
@@ -269,6 +297,8 @@
   <a class="mid" data-page="mint" href="mint">Mint</a>
   <a data-page="guests" href="guests">Guest List</a>
 </nav>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="js/mint.js?v=1"></script>
 <script src="js/site.js?v=12"></script>
 </body>
 </html>
