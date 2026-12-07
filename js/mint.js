@@ -1,6 +1,7 @@
-// Mutant Lab mint desk: SeaDrop allowlist minting for GTD (stage 1) and
-// Community Partner (stage 2). Reads proofs from data/proofs.json and calls
-// SeaDrop.mintAllowList on Robinhood Chain (4663) from a connected wallet.
+// Mutant Lab mint desk: SeaDrop allowlist minting for GTD (stage 1),
+// Community Partner (stage 2) and WL FCFS (stages 3-5). Reads proofs from
+// per-address shards under data/desk/ and calls SeaDrop.mintAllowList on
+// Robinhood Chain (4663) from a connected wallet.
 (function () {
   var SEADROP = "0x00005EA00Ac477B1030CE78506496e8C2dE24bf5";
   var TOKEN = "0xAd43eE2DEc73B1692370C4c2EB1F5D4f8e91e4fe";
@@ -35,30 +36,40 @@
     }
   }
 
-  fetch("data/proofs.json", { cache: "no-store" })
-    .then(function (r) { return r.json(); })
-    .then(function (j) { proofs = j; })
-    .catch(function () { setStatus("Mint data failed to load. Reload this page."); });
+  var shardFor = null;
+  function loadShard() {
+    if (!account) return;
+    var c = account.toLowerCase().charAt(2);
+    if (shardFor === c && proofs) { refreshStage(); return; }
+    shardFor = c;
+    proofs = null;
+    fetch("data/desk/desk-" + c + ".json", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (shardFor === c) { proofs = j; refreshStage(); } })
+      .catch(function () { setStatus("Mint data failed to load. Reload this page."); });
+  }
 
-  function stageName(s) { return s === 1 ? "GTD" : "Community Partner"; }
+  function stageName(s) { return s === 1 ? "GTD" : s === 2 ? "Community Partner" : "WL FCFS"; }
 
   function refreshStage() {
-    if (!account || !proofs) return;
+    if (!account) return;
+    if (!proofs || shardFor !== account.toLowerCase().charAt(2)) { loadShard(); return; }
     entry = proofs.entries[account.toLowerCase()] || null;
     if (!entry) {
       stageBox.style.display = "none";
-      setStatus("No GTD or Community Partner spot found for this wallet. Check standing on Guest List page, or wait for Public at 15:00 UTC.");
+      setStatus("No GTD, Community Partner, or WL spot found for this wallet. Check standing on Guest List page, or wait for Public at 15:00 UTC.");
       return;
     }
     var now = Math.floor(Date.now() / 1000);
-    stageEl.textContent = "Stage: " + stageName(entry.s) + " · Free + gas · Max " + entry.m + " per wallet · Wallet " + account.slice(0, 6) + "…" + account.slice(-4);
+    var priceTxt = BigInt(entry.price) === 0n ? "Free + gas" : "0.0001 ETH + gas";
+    stageEl.textContent = "Stage: " + stageName(entry.s) + " · " + priceTxt + " · Max " + entry.m + " per wallet · Wallet " + account.slice(0, 6) + "…" + account.slice(-4);
     qtyEl.max = String(entry.m);
     if (Number(qtyEl.value) > entry.m) qtyEl.value = String(entry.m);
     stageBox.style.display = "";
-    if (now < proofs.start) {
+    if (now < entry.start) {
       goBtn.disabled = true;
-      setStatus("Connected. Your stage opens at 12:00 UTC. Keep this page open.");
-    } else if (now > proofs.end) {
+      setStatus("Connected. Your stage is not open yet. Keep this page open.");
+    } else if (now > entry.end) {
       goBtn.disabled = true;
       setStatus("Connected. Your stage window has closed.");
     } else {
@@ -115,16 +126,16 @@
       var abi = ["function mintAllowList(address nftContract, address feeRecipient, address minterIfNotPayer, uint256 quantity, tuple(uint256 mintPrice, uint256 maxTotalMintableByWallet, uint256 startTime, uint256 endTime, uint256 dropStageIndex, uint256 maxTokenSupplyForStage, uint256 feeBps, bool restrictFeeRecipients) mintParams, bytes32[] proof) payable"];
       var seadrop = new ethers.Contract(SEADROP, abi, signer);
       var params = {
-        mintPrice: 0n,
+        mintPrice: BigInt(entry.price),
         maxTotalMintableByWallet: BigInt(entry.m),
-        startTime: BigInt(proofs.start),
-        endTime: BigInt(proofs.end),
+        startTime: BigInt(entry.start),
+        endTime: BigInt(entry.end),
         dropStageIndex: BigInt(entry.s),
         maxTokenSupplyForStage: BigInt(entry.cap),
-        feeBps: 0n,
-        restrictFeeRecipients: false
+        feeBps: BigInt(entry.feeBps),
+        restrictFeeRecipients: entry.restrict
       };
-      return seadrop.mintAllowList(TOKEN, ethers.ZeroAddress, ethers.ZeroAddress, BigInt(qty), params, entry.p, { value: 0n });
+      return seadrop.mintAllowList(TOKEN, "0x0000a26b00c1F0DF003000390027140000fAa719", ethers.ZeroAddress, BigInt(qty), params, entry.p, { value: BigInt(entry.price) * BigInt(qty) });
     }).then(function (tx) {
       setResult("Mint sent. Waiting for confirmation…", EXPLORER + "/tx/" + tx.hash);
       return tx.wait();
