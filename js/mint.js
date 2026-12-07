@@ -49,13 +49,26 @@
       .catch(function () { setStatus("Mint data failed to load. Reload this page."); });
   }
 
-  function stageName(s) { return s === 1 ? "GTD" : s === 2 ? "Community Partner" : "WL FCFS"; }
+  function stageName(s) { return s === 1 ? "GTD" : s === 2 ? "Community Partner" : s === 9 ? "Public" : "WL FCFS"; }
+
+  var PUBLIC = { price: 2200000000000000, max: 1, start: 1796655600, end: 1796742000 };
 
   function refreshStage() {
     if (!account) return;
     if (!proofs || shardFor !== account.toLowerCase().charAt(2)) { loadShard(); return; }
     entry = proofs.entries[account.toLowerCase()] || null;
     if (!entry) {
+      var pnow = Math.floor(Date.now() / 1000);
+      if (pnow >= PUBLIC.start && pnow <= PUBLIC.end) {
+        entry = { pub: true, s: 9, m: PUBLIC.max, price: String(PUBLIC.price), start: PUBLIC.start, end: PUBLIC.end, cap: 3333, feeBps: 1000, restrict: true };
+        stageEl.textContent = "Stage: Public · 0.0022 ETH + gas · Max 1 per wallet · Wallet " + account.slice(0, 6) + "…" + account.slice(-4);
+        qtyEl.max = "1";
+        qtyEl.value = "1";
+        stageBox.style.display = "";
+        goBtn.disabled = false;
+        setStatus("Connected. Public mint is open now.");
+        return;
+      }
       stageBox.style.display = "none";
       setStatus("No GTD, Community Partner, or WL spot found for this wallet. Check standing on Guest List page, or wait for Public at 15:00 UTC.");
       return;
@@ -123,8 +136,11 @@
     setResult("Preparing mint…");
     var provider = new ethers.BrowserProvider(window.ethereum);
     provider.getSigner().then(function (signer) {
-      var abi = ["function mintAllowList(address nftContract, address feeRecipient, address minterIfNotPayer, uint256 quantity, tuple(uint256 mintPrice, uint256 maxTotalMintableByWallet, uint256 startTime, uint256 endTime, uint256 dropStageIndex, uint256 maxTokenSupplyForStage, uint256 feeBps, bool restrictFeeRecipients) mintParams, bytes32[] proof) payable"];
+      var abi = ["function mintAllowList(address nftContract, address feeRecipient, address minterIfNotPayer, uint256 quantity, tuple(uint256 mintPrice, uint256 maxTotalMintableByWallet, uint256 startTime, uint256 endTime, uint256 dropStageIndex, uint256 maxTokenSupplyForStage, uint256 feeBps, bool restrictFeeRecipients) mintParams, bytes32[] proof) payable", "function mintPublic(address nftContract, address feeRecipient, address minterIfNotPayer, uint256 quantity) payable"];
       var seadrop = new ethers.Contract(SEADROP, abi, signer);
+      if (entry.pub) {
+        return seadrop.mintPublic(TOKEN, "0x0000a26b00c1F0DF003000390027140000fAa719", ethers.ZeroAddress, BigInt(qty), { value: BigInt(entry.price) * BigInt(qty) });
+      }
       var params = {
         mintPrice: BigInt(entry.price),
         maxTotalMintableByWallet: BigInt(entry.m),
