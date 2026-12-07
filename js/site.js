@@ -548,7 +548,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!form) return;
   var input = document.getElementById('chk-wallet');
   var box = document.getElementById('chk-result');
-  var BOUNDS = ['0x00000000002b00d647a4c78670134888afbc6b5c', '0x3f866b9ff652a494d9ddd35cae9d1cfa587bfa64', '0x7f9efff9240e3bb2076fc2863cc843c0f3e60448', '0xbfecd3044978b842da158341de28ccd59fa8857e'];
+  var BOUNDS = ['0x00000000002b00d647a4c78670134888afbc6b5c', '0x3f866b9ff652a494d9ddd35cae9d1cfa587bfa64', '0x7f9d9715fc2e460c5895f99824a4aece18012953', '0xbfecd3044978b842da158341de28ccd59fa8857e'];
   var cache = {};
   function getJSON(name) {
     if (!cache[name]) cache[name] = fetch('data/' + name).then(function (r) { return r.json(); });
