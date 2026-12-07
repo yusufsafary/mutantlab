@@ -548,7 +548,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!form) return;
   var input = document.getElementById('chk-wallet');
   var box = document.getElementById('chk-result');
-  var BOUNDS = ['0x00000000002b00d647a4c78670134888afbc6b5c', '0x3fb67a5818ae3392a5faf5e45cea990062cd5a10', '0x7fb80ddcee17408e12cb3df8e96cc8faa1a029fb', '0xbff99b9b5fd4cf769aed8aea90a6e777e2886c34'];
+  var BOUNDS = ['0x00000000002b00d647a4c78670134888afbc6b5c', '0x3ff1215614bbac05c25b56205f6741c766d47a2d', '0x7fd7c68b1b2f9df40a552316a1ee62b16c0a1aa7', '0xc0085d891577fdc3f120a88edc67975ff5a18c3e'];
   var cache = {};
   function getJSON(name) {
     if (!cache[name]) cache[name] = fetch('data/' + name).then(function (r) { return r.json(); });
@@ -590,7 +590,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return getShard(shard).then(function (lines) {
               var lo = 0, hi = lines.length - 1, found = false;
               while (lo <= hi) { var mid = (lo + hi) >> 1; if (lines[mid] === wallet) { found = true; break; } if (lines[mid] < wallet) lo = mid + 1; else hi = mid - 1; }
-              if (found) show('WL FCFS · LISTED', 'Mint opens Mon 7 Dec, 13:00 UTC on OpenSea.', 'Your wallet is on a WL FCFS list: 49,849 wallets race for 1,300 mints, first come first served. One mint, free plus gas.');
+              if (found) show('WL FCFS · LISTED', 'Mint opens Mon 7 Dec, 13:00 UTC on OpenSea.', 'Your wallet is on a WL FCFS list: 49,745 wallets race for 1,300 mints, first come first served. One mint, free plus gas.');
               else show('PUBLIC ONLY', 'Mint opens Mon 7 Dec, 15:00 UTC on OpenSea.', 'No GTD, Partner, or WL listing under this wallet. Public phase is open to every wallet.');
             });
           });
