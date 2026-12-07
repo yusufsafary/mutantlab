@@ -541,3 +541,61 @@ document.addEventListener("DOMContentLoaded", function () {
     render(parseInt(range.value, 10));
   }
 });
+
+/* eligibility checker: GTD seat/allowlist, Partner, WL seat, WL FCFS, Public */
+(function () {
+  var form = document.getElementById('checker-form');
+  if (!form) return;
+  var input = document.getElementById('chk-wallet');
+  var box = document.getElementById('chk-result');
+  var BOUNDS = ['0x00000000002b00d647a4c78670134888afbc6b5c', '0x3f866b9ff652a494d9ddd35cae9d1cfa587bfa64', '0x7f9efff9240e3bb2076fc2863cc843c0f3e60448', '0xbfecd3044978b842da158341de28ccd59fa8857e'];
+  var cache = {};
+  function getJSON(name) {
+    if (!cache[name]) cache[name] = fetch('data/' + name).then(function (r) { return r.json(); });
+    return cache[name];
+  }
+  function getShard(i) {
+    var key = 'shard' + i;
+    if (!cache[key]) cache[key] = fetch('data/wl-fcfs-' + i + '.txt').then(function (r) { return r.text(); })
+      .then(function (t) { return t.split('\n'); });
+    return cache[key];
+  }
+  function show(tier, when, detail) {
+    box.innerHTML = '';
+    var t = document.createElement('div'); t.className = 'tier'; t.textContent = tier;
+    var w = document.createElement('div'); w.className = 'when'; w.textContent = when;
+    var d = document.createElement('div'); d.className = 'detail'; d.textContent = detail;
+    box.appendChild(t); box.appendChild(w); box.appendChild(d);
+    box.classList.add('on');
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var wallet = (input.value || '').trim().toLowerCase();
+    if (!/^0x[0-9a-f]{40}$/.test(wallet)) { show('INVALID WALLET', '', 'Enter a full 0x address, 42 characters.'); return; }
+    show('CHECKING…', '', 'Reading registry lists.');
+    fetch('https://mutantlab-checkin.pages.dev/status?wallet=' + encodeURIComponent(wallet))
+      .then(function (r) { return r.json(); })
+      .then(function (st) {
+        if (st && st.seat) {
+          if (st.tier === 'GTD') { show('GTD · SEAT Nº ' + st.seat, 'Mint opens Mon 7 Dec, 12:00 UTC on OpenSea.', 'Your check-in seat is guaranteed. One mint, free plus gas.'); return null; }
+          show('WL · SEAT Nº ' + st.seat, 'Mint opens Mon 7 Dec, 13:00 UTC on OpenSea.', 'Your check-in seat holds a WL place. One mint, free plus gas.');
+          return null;
+        }
+        return getJSON('gtd.json').then(function (gtd) {
+          if (gtd.indexOf(wallet) !== -1) { show('GTD · ALLOWLIST', 'Mint opens Mon 7 Dec, 12:00 UTC on OpenSea.', 'Your wallet sits on a GTD allowlist. One mint, free plus gas.'); return null; }
+          return getJSON('partner.json').then(function (partner) {
+            if (partner.indexOf(wallet) !== -1) { show('COMMUNITY PARTNER', 'Mint opens Mon 7 Dec, 12:00 UTC on OpenSea.', 'Your wallet holds a Community Partner seat. One mint, free plus gas.'); return null; }
+            var shard = 0;
+            for (var i = 0; i < BOUNDS.length; i++) { if (wallet >= BOUNDS[i]) shard = i; }
+            return getShard(shard).then(function (lines) {
+              var lo = 0, hi = lines.length - 1, found = false;
+              while (lo <= hi) { var mid = (lo + hi) >> 1; if (lines[mid] === wallet) { found = true; break; } if (lines[mid] < wallet) lo = mid + 1; else hi = mid - 1; }
+              if (found) show('WL FCFS · LISTED', 'Mint opens Mon 7 Dec, 13:00 UTC on OpenSea.', 'Your wallet is on a WL FCFS list: 49,994 wallets race for 1,300 mints, first come first served. One mint, free plus gas.');
+              else show('PUBLIC ONLY', 'Mint opens Mon 7 Dec, 15:00 UTC on OpenSea.', 'No GTD, Partner, or WL listing under this wallet. Public phase is open to every wallet.');
+            });
+          });
+        });
+      })
+      .catch(function () { show('LOOKUP FAILED', '', 'Registry did not answer. Try again in a moment.'); });
+  });
+})();
