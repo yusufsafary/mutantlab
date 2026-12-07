@@ -8,7 +8,7 @@ Containment classes: Caged 1,833 (MI 01-39); Fractured 1,000 (MI 40-69); Breache
 
 Drop phases: GTD 333 free plus gas; Community Partner 200 free plus gas, reserved for partner communities; WL 1,300 at 0.0001 ETH plus gas; Public 1,500 at 0.0022 ETH plus gas. Max 1 per wallet in GTD, Partner and WL. Mint model: every phase runs first come, first served until phase supply runs out.
 
-Mint venue: OpenSea. Official profile, live now: https://opensea.io/mutant-lab. A collection page goes live on drop day, and a mint link publishes on drop day via mutantlab.fun and X only.
+Mint venue: OpenSea. Official collection, live now: https://opensea.io/collection/mutant-lab-326912939. Mint runs on drop day, 7 Dec 2026: GTD and Community Partner 12:00 UTC, WL 13:00 UTC, Public 15:00 UTC.
 
 Official X account: https://x.com/mutantlabrh (@mutantlabrh). Announcements land on X first.
 
