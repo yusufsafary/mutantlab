@@ -111,6 +111,34 @@
   </div>
 </div>
 
+<style>
+.chk-result{margin-top:16px;border:1px dashed rgba(20,30,20,.35);border-radius:8px;padding:16px;display:none}
+.chk-result.on{display:block}
+.chk-result .tier{font-family:'Archivo Black',sans-serif;font-size:26px;letter-spacing:.04em;line-height:1.1}
+.chk-result .when{margin-top:6px;font-size:14px}
+.chk-result .detail{margin-top:6px;font-size:13px;opacity:.85;line-height:1.55}
+</style>
+<section class="block" style="padding-top:22px">
+  <div class="wrap">
+    <form class="checkin" id="checker-form" novalidate>
+      <div class="console-bar">
+        <span class="cdot r"></span><span class="cdot a"></span><span class="cdot g"></span>
+        <span class="console-title">ELIGIBILITY CHECKER · LAB 09</span>
+        <span class="console-status">LIVE</span>
+      </div>
+      <div class="checkin-body">
+        <label for="chk-wallet">Wallet address</label>
+        <div class="row">
+          <input id="chk-wallet" name="chk-wallet" type="text" placeholder="0x..." autocomplete="off" spellcheck="false" maxlength="42">
+          <button type="submit">Check</button>
+        </div>
+        <div class="chk-result" id="chk-result" role="status"></div>
+        <p class="form-note">Checker reads final registry lists for mint day, Mon 7 Dec 2026: GTD seats and GTD allowlist, Community Partner list, WL check-in seats, and a WL FCFS list of 49,994 wallets racing for 1,300 mints. GTD and Partner mint at 12:00 UTC, WL at 13:00 UTC, Public at 15:00 UTC on OpenSea. A wallet with no listing mints in Public phase only.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section class="block" style="padding-top:22px">
   <div class="wrap">
     <form class="checkin" id="checkin-form" novalidate>
@@ -234,6 +262,6 @@
   <a class="mid" data-page="mint" href="mint">Mint</a>
   <a data-page="guests" href="guests">Guest List</a>
 </nav>
-<script src="js/site.js?v=12"></script>
+<script src="js/site.js?v=13"></script>
 </body>
 </html>
