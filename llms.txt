@@ -18,4 +18,5 @@
 - Registry: https://mutantlab.fun/registry
 - Tokenomics: https://mutantlab.fun/tokenomics
 - X: https://x.com/mutantlabrh
+- OpenSea profile: https://opensea.io/MutantLabRH
 - Launch venue: https://orynth.dev
