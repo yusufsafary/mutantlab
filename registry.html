@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registry · MutantLab</title>
+<meta name="description" content="MutantLab serial registry, 3,333 slots by class and chamber, zero minted.">
+<link rel="canonical" href="https://mutantlab.fun/registry">
+<meta name="theme-color" content="#04100b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MutantLab">
+<meta property="og:title" content="Registry · MutantLab">
+<meta property="og:description" content="MutantLab serial registry, 3,333 slots by class and chamber, zero minted.">
+<meta property="og:url" content="https://mutantlab.fun/registry">
+<meta property="og:image" content="https://mutantlab.fun/img/og.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mutantlabrh">
+<meta name="twitter:image" content="https://mutantlab.fun/img/og.png?v=1">
+<link rel="icon" href="/img/logo.svg?v=1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/logo.png?v=1">
+<link rel="stylesheet" href="/css/style.css?v=1">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ledger"><div class="ledger-in"><span>Premint</span><i></i><span>Mint not open</span><i></i><span>$MUTANT via Orynth</span><i></i><span>Token holders receive free WL</span></div></div>
+<header class="nav"><div class="nav-in">
+<a class="brand" href="/" aria-label="MutantLab home">
+<img src="/img/logo.svg?v=1" width="44" height="44" alt="">
+<span><b>MUTANTLAB</b><small>Robinhood Chain</small></span></a>
+<nav class="links" aria-label="Primary"><a href="/chambers">Chambers</a><a href="/census">Census</a><a href="/registry" class=on aria-current=page>Registry</a><a href="/#mint">Mint</a><a href="/#token">Token</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/about">About</a></nav>
+<a class="btn lime nav-cta" href="/#checker">Preview specimen</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+</div>
+<div class="panel" id="menuPanel"><div class="panel-grid"><div><h3>Lab</h3><a class="row" href="/chambers"><span class="n">01</span><span class="t">Chambers</span><span class="d">Twelve chambers, live preview</span></a><a class="row" href="/census"><span class="n">02</span><span class="t">Census</span><span class="d">Honest zero, class record</span></a><a class="row on" href="/registry"><span class="n">03</span><span class="t">Registry</span><span class="d">3,333 serial slots</span></a><a class="row" href="/#checker"><span class="n">04</span><span class="t">Checker</span><span class="d">Wallet preview</span></a></div><div><h3>Collection</h3><a class="row" href="/#mint"><span class="n">05</span><span class="t">Mint</span><span class="d">Planned sequence</span></a><a class="row" href="/#classes"><span class="n">06</span><span class="t">Classes</span><span class="d">Four containment classes</span></a><a class="row" href="/#whitelist"><span class="n">07</span><span class="t">Whitelist</span><span class="d">Holder allocation</span></a><a class="row" href="/#token"><span class="n">08</span><span class="t">Token</span><span class="d">$MUTANT via Orynth</span></a></div><div><h3>Reading</h3><a class="row" href="/tokenomics"><span class="n">09</span><span class="t">Tokenomics</span><span class="d">$MUTANT mechanics</span></a><a class="row" href="/whitepaper"><span class="n">10</span><span class="t">Whitepaper</span><span class="d">Curatorial essay</span></a><a class="row" href="/docs"><span class="n">11</span><span class="t">Docs</span><span class="d">Rules and reference</span></a><a class="row" href="/swap"><span class="n">12</span><span class="t">Swap</span><span class="d">Awaiting pool</span></a><a class="row" href="/about"><span class="n">13</span><span class="t">About</span><span class="d">Project record</span></a></div></div>
+<div class="panel-foot"><span>Premint record</span><a href="https://x.com/mutantlabrh" target="_blank" rel="noopener">X @mutantlabrh ↗</a><span>Mint not open</span></div>
+</div></header>
+<main id="main">
+
+<section class="block"><div class="wrap">
+<p class="eyebrow">Registry · Premint</p>
+<h2>Serial <span class="lime">registry</span></h2>
+<p class="sub">Every serial slot from 0001 toward 3333, class by supply order, chamber by deterministic record. Search a serial, filter by class or chamber. Status reads unminted across registry until mint opens.</p>
+<div class="reg-tools">
+<div><label for="regQ">Search serial or class</label><input id="regQ" type="search" autocomplete="off"></div>
+<div><label for="regClass">Class</label><select id="regClass"><option value="">All classes</option><option>CAGED</option><option>FRACTURED</option><option>BREACHED</option><option>AT LARGE</option></select></div>
+<div><label for="regChamber">Chamber</label><select id="regChamber"><option value="">All chambers</option><option value="A">Chamber A</option><option value="B">Chamber B</option><option value="C">Chamber C</option><option value="D">Chamber D</option><option value="E">Chamber E</option><option value="F">Chamber F</option><option value="G">Chamber G</option><option value="H">Chamber H</option><option value="I">Chamber I</option><option value="J">Chamber J</option><option value="K">Chamber K</option><option value="L">Chamber L</option></select></div>
+</div>
+<p id="regCount" style="color:var(--lime);font-weight:700;letter-spacing:.16em;margin-bottom:14px"></p>
+<table><thead><tr><th>Serial</th><th>Class</th><th>Chamber</th><th>Status</th></tr></thead><tbody id="registryBody"></tbody></table>
+<button class="btn ghost" id="regMore" style="margin-top:18px">Show more serials</button>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<img src="/img/logo.svg?v=1" width="64" height="64" alt="MutantLab chamber seal">
+<div class="fb-name">MUTANTLAB</div>
+<p>A living archive of mutants behind glass. <em>Containment is failing,</em> catalogued in public view on Robinhood Chain.</p>
+</div>
+<div><h4>Project</h4>
+<a class="fl" href="/chambers">Chambers</a>
+<a class="fl" href="/census">Census</a>
+<a class="fl" href="/registry">Registry</a>
+<a class="fl" href="/#mint">Mint<span class="st">Not open</span></a>
+<a class="fl" href="/swap">Swap<span class="st">Awaiting pool</span></a>
+</div>
+<div><h4>Legal</h4>
+<a class="fl" href="/about">About</a>
+<a class="fl" href="/terms">Terms of Use</a>
+<a class="fl" href="/privacy">Privacy Policy</a>
+<a class="fl" href="/disclaimer">Disclaimer</a>
+</div>
+<div><h4>Contracts</h4>
+<span class="fl">Specimen NFT<span class="st">Not deployed</span></span>
+<a class="fl" href="https://orynth.dev" target="_blank" rel="noopener">$MUTANT<span class="st">Via Orynth ↗</span></a>
+<span class="fl">Whitelist<span class="st">With mint</span></span>
+<a class="fl" href="https://x.com/mutantlabrh" target="_blank" rel="noopener">X @mutantlabrh ↗</a>
+<a class="fl" href="/llms.txt">llms.txt</a>
+<a class="fl" href="/skill.md">Agent skill</a>
+</div>
+</div>
+<div class="foot-base"><span>© 2026 MutantLab</span><span>Premint record · Robinhood Chain</span><span>mutantlab.fun</span></div>
+</div>
+<div class="foot-mark" aria-hidden="true">MUTANTLAB</div>
+</footer>
+<script src="/js/app.js?v=1" defer></script>
+</body>
+</html>
