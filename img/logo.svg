@@ -1,48 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="MutantLab logo">
-  <rect width="1024" height="1024" fill="#061209"/>
-  <circle cx="512" cy="470" r="430" fill="#123d1c" opacity="0.55"/>
-  <g fill="#c6ff00" opacity="0.28">
-    <path d="M70 1024 L104 1024 L128 972 L94 972 Z"/><path d="M202 1024 L236 1024 L260 972 L226 972 Z"/>
-    <path d="M334 1024 L368 1024 L392 972 L358 972 Z"/><path d="M466 1024 L500 1024 L524 972 L490 972 Z"/>
-    <path d="M598 1024 L632 1024 L656 972 L622 972 Z"/><path d="M730 1024 L764 1024 L788 972 L754 972 Z"/>
-    <path d="M862 1024 L896 1024 L920 972 L886 972 Z"/>
-  </g>
-  <rect x="190" y="190" width="644" height="644" rx="92" fill="#0b2010" stroke="#c6ff00" stroke-width="34"/>
-  <rect x="238" y="238" width="548" height="548" rx="64" fill="none" stroke="#c6ff00" stroke-opacity="0.35" stroke-width="6"/>
-  <g fill="#c6ff00">
-    <circle cx="262" cy="262" r="17"/><circle cx="762" cy="262" r="17"/>
-    <circle cx="262" cy="762" r="17"/><circle cx="762" cy="762" r="17"/>
-  </g>
-  <g fill="#061209">
-    <circle cx="262" cy="262" r="6"/><circle cx="762" cy="262" r="6"/>
-    <circle cx="262" cy="762" r="6"/><circle cx="762" cy="762" r="6"/>
-  </g>
-  <g fill="#f2f5e6">
-    <path d="M360 330 L392 238 L438 322 Z"/>
-    <path d="M486 300 L512 196 L548 300 Z"/>
-    <path d="M592 322 L640 238 L668 332 Z"/>
-  </g>
-  <rect x="292" y="300" width="440" height="460" rx="210" fill="#1f8a34"/>
-  <path d="M420 700 H604 M420 736 H604" stroke="#125c24" stroke-width="13" stroke-linecap="round"/>
-  <circle cx="512" cy="382" r="34" fill="#ff4d1c"/>
-  <circle cx="512" cy="382" r="12" fill="#0a0a0a"/>
-  <ellipse cx="408" cy="500" rx="72" ry="72" fill="#e8ffaa"/>
-  <ellipse cx="616" cy="500" rx="72" ry="72" fill="#e8ffaa"/>
-  <ellipse cx="408" cy="505" rx="30" ry="35" fill="#080e08"/>
-  <ellipse cx="616" cy="505" rx="30" ry="35" fill="#080e08"/>
-  <circle cx="405" cy="491" r="9" fill="#f2f5e6"/>
-  <circle cx="613" cy="491" r="9" fill="#f2f5e6"/>
-  <ellipse cx="486" cy="579" rx="13" ry="13" fill="#125c24"/>
-  <ellipse cx="538" cy="579" rx="13" ry="13" fill="#125c24"/>
-  <path d="M360 606 Q512 726 664 606 Q512 656 360 606 Z" fill="#081009"/>
-  <g fill="#f2f5e6">
-    <path d="M392 606 L426 606 L409 680 Z"/>
-    <path d="M462 606 L496 606 L479 652 Z"/>
-    <path d="M540 606 L574 606 L557 652 Z"/>
-    <path d="M606 606 L640 606 L623 680 Z"/>
-    <path d="M428 684 L458 684 L443 646 Z"/>
-    <path d="M566 684 L596 684 L581 646 Z"/>
-  </g>
-  <path d="M800 240 L716 330 L742 420 L640 486 L664 580 L560 650" fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M716 330 L612 318 M742 420 L812 470 M640 486 L540 470 M664 580 L760 612" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="7" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="MutantLab breach seal">
+<rect width="1024" height="1024" fill="#04100b"/>
+<circle cx="512" cy="500" r="500" fill="#0d2f1e" opacity="0.55"/>
+<polygon points="300,168 724,168 856,300 856,724 724,856 300,856 168,724 168,300" fill="#071a12" stroke="#c8ff1e" stroke-width="46" stroke-linejoin="round"/>
+<polygon points="302,726 302,352 512,572 722,352 722,726 622,726 622,522 512,652 402,522 402,726" fill="#f2f6e4"/>
+<polygon points="512,346 574,408 512,470 450,408" fill="#ff5a36"/>
+<circle cx="512" cy="408" r="19" fill="#04100b"/>
+<circle cx="512" cy="389" r="7" fill="#f2f6e4"/>
+<polyline points="830,252 736,352 776,462 682,552" fill="none" stroke="#ffffff" stroke-opacity="0.94" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M736 352 L634 334 M776 462 L858 518 M682 552 L772 592" stroke="#ffffff" stroke-opacity="0.68" stroke-width="9" stroke-linecap="round"/>
+<g fill="#c8ff1e" opacity="0.6"><path d="M330 806 L360 806 L374 772 L344 772 Z"/><path d="M442 806 L472 806 L486 772 L456 772 Z"/><path d="M554 806 L584 806 L598 772 L568 772 Z"/><path d="M666 806 L696 806 L710 772 L680 772 Z"/></g>
 </svg>

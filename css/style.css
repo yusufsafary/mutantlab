@@ -173,3 +173,46 @@ header.nav:after{content:"";display:block;height:7px;background:repeating-linear
 .hazard-bar{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:11px 16px;background:repeating-linear-gradient(45deg,rgba(200,255,30,.14) 0 16px,rgba(2,10,6,.9) 16px 32px);color:var(--lime);font-weight:700;letter-spacing:.26em;font-size:10px;text-transform:uppercase;border-block:1px solid var(--line);text-align:center}
 .classes{border-top:0}
 @media(max-width:899px){.ledger-in{justify-content:center}.led-tag{display:none}.wordmark b{font-size:23px}.brand img{width:46px;height:46px}.hero-copy{border-left-width:7px}.specimen-plate{font-size:10px}.specimen-plate span,.specimen-plate b{padding:8px 9px}.hazard-bar{gap:14px}}
+
+/* v3 breach seal logo + containment control deck nav, distinct from AgentNova and AgentVerse */
+.brand img{width:56px;height:56px;border:0;outline:0;background:transparent;filter:drop-shadow(0 0 14px rgba(200,255,30,.28))}
+.wordmark b{font-size:28px}
+header.nav{background:linear-gradient(180deg,#0a2116,#030d08 82%)}
+.nav-in{gap:20px;padding:12px 20px}
+.links{gap:0;border:1px solid var(--line);background:rgba(2,10,6,.78);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+.links a{position:relative;padding:20px 11px 10px;border:0;border-left:1px solid rgba(200,255,30,.16);font-size:12px;letter-spacing:.1em;line-height:1}
+.links a:first-child{border-left:0}
+.links a:before{content:attr(data-n);position:absolute;left:11px;top:6px;font-size:9px;font-weight:700;letter-spacing:.18em;color:var(--verm)}
+.links a:hover{background:rgba(200,255,30,.14);color:var(--paper)}
+.links a.on{background:var(--lime);color:#0a1a10}
+.links a.on:before{color:#8a2408}
+.links a.on:after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--verm)}
+.nav-cta{background:var(--verm);color:#160a06;border-color:var(--verm);box-shadow:5px 5px 0 var(--lime)}
+.nav-cta:hover{background:#ff7350}
+.menu-btn{background:var(--lime);color:#0a1a10;border:0;box-shadow:none;min-height:52px;padding:12px 22px;font-family:Archivo;font-weight:900;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.menu-btn[aria-expanded="true"]{background:var(--verm);color:#160a06}
+.panel{background:linear-gradient(rgba(200,255,30,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,30,.045) 1px,transparent 1px),#04140d;background-size:30px 30px,30px 30px,auto;border-top:0;box-shadow:inset 0 7px 0 repeating-linear-gradient(45deg,var(--lime) 0 14px,#04100b 14px 28px)}
+.panel-grid{gap:30px;padding-top:30px}
+.panel h3{display:inline-block;background:var(--verm);color:#160a06;padding:6px 12px;transform:skewX(-12deg);letter-spacing:.26em;margin-bottom:16px}
+.panel .row{gap:14px;align-items:center;padding:10px 12px;min-height:58px;border:1px solid rgba(200,255,30,.16);border-bottom:1px solid rgba(200,255,30,.16);margin-bottom:8px;background:rgba(2,10,6,.66)}
+.panel .n{background:var(--lime);color:#0a1a10;font-family:Archivo;font-weight:900;padding:7px 8px;line-height:1}
+.panel .arr{color:var(--lime);font-weight:900;font-size:20px}
+.panel .row:hover{border-color:var(--lime);background:rgba(200,255,30,.1)}
+.panel .row.on{background:var(--lime);color:#0a1a10}
+.panel .row.on .n{background:#0a1a10;color:var(--lime)}
+.panel .row.on .d,.panel .row.on .arr{color:#33502a}
+.panel-foot{border-top:1px solid var(--line);letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:700}
+.foot-brand img{width:76px;height:76px}
+@media(max-width:899px){.brand img{width:50px;height:50px}.wordmark b{font-size:24px}.panel .d{display:none}.panel .t{font-size:19px}.panel .arr{margin-left:auto}}
+@media(min-width:900px) and (max-width:1399px){.links a{padding-inline:9px}.links a:before{left:9px}}
+.btn.nav-cta{background:var(--verm);color:#160a06;border-color:var(--verm);box-shadow:5px 5px 0 var(--lime)}
+.panel{overflow:hidden}
+.panel h3{margin-left:4px}
+@media(min-width:900px) and (max-width:1399px){
+ .links a:nth-child(4),.links a:nth-child(5){display:block}
+ .links a{font-size:11px;padding:20px 8px 10px;letter-spacing:.06em}
+ .links a:before{left:8px}
+ .brand b{font-size:21px}.brand img{width:48px;height:48px}
+ .nav-in{gap:14px}.nav-cta{padding:10px 12px;font-size:12px}
+}
+@media(max-width:899px){.nav-in{padding:12px 14px;gap:12px}.brand{gap:10px}.menu-btn{padding:12px 16px}.wordmark b{font-size:22px}}
