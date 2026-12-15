@@ -142,3 +142,34 @@ a.fl:hover{color:var(--lime)}
 @media(min-width:900px) and (max-width:1399px){.links a:nth-child(4),.links a:nth-child(5){display:none}.brand b{font-size:20px}}
 .foot-mark{max-width:100%;overflow:hidden}
 @media(min-width:900px){h1{font-size:clamp(52px,5.2vw,76px);letter-spacing:-.02em}.hero-copy{padding-right:36px}}
+
+/* v2 containment signage header, distinct from AgentNova plate and AgentVerse census */
+.ledger{background:#020a06;color:var(--lime);position:relative}
+.ledger:before,.ledger:after{content:"";display:block;height:8px;background:repeating-linear-gradient(45deg,var(--lime) 0 16px,#020a06 16px 32px)}
+.ledger-in{justify-content:flex-start;gap:12px;padding:9px 20px;letter-spacing:.18em}
+.led-tag{background:var(--verm);color:#160a06;padding:4px 9px;transform:skewX(-12deg)}
+.ledger i{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+header.nav{background:linear-gradient(180deg,#0b2418,#04100b 78%);border-bottom:0;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+header.nav:after{content:"";display:block;height:7px;background:repeating-linear-gradient(-45deg,var(--verm) 0 14px,#04100b 14px 28px,var(--lime) 28px 42px,#04100b 42px 56px)}
+.nav-in{padding:14px 20px;gap:26px}
+.brand{gap:14px}
+.brand img{width:50px;height:50px;border:2px solid var(--lime);outline:1px solid rgba(200,255,30,.35);outline-offset:3px;background:#020a06}
+.wordmark b{font-size:27px;letter-spacing:.01em}
+.wordmark em{font-style:normal;color:var(--lime)}
+.wordmark:after{content:"";display:block;height:4px;margin-top:5px;background:repeating-linear-gradient(90deg,var(--verm) 0 18px,transparent 18px 24px)}
+.links{gap:4px}
+.links a{padding:10px 9px;border-top:3px solid transparent}
+.links a:hover,.links a.on{background:var(--lime);color:#0a1a10;border-top-color:var(--verm)}
+.menu-btn{border:2px solid var(--lime);color:var(--lime);background:#020a06;box-shadow:4px 4px 0 var(--verm)}
+.panel{background:#05170f}
+.hero-copy{background:linear-gradient(rgba(200,255,30,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,30,.05) 1px,transparent 1px),radial-gradient(ellipse 80% 60% at 20% 0%,#0d2f1e,transparent),var(--ink);background-size:34px 34px,34px 34px,auto,auto;border-left:10px solid transparent;border-image:repeating-linear-gradient(45deg,var(--lime) 0 14px,#04100b 14px 28px) 10}
+.specimen-plate{display:inline-flex;gap:0;transform:rotate(-1.2deg);border:2px solid var(--paper);margin-bottom:22px;font-weight:700;letter-spacing:.22em;font-size:11px;text-transform:uppercase;background:#020a06;box-shadow:6px 6px 0 var(--verm)}
+.specimen-plate span,.specimen-plate b{padding:9px 13px}
+.specimen-plate b{background:var(--lime);color:#0a1a10}
+.specimen-plate span:last-child{color:var(--verm)}
+.stats{gap:10px}
+.stats>div{border:1px solid var(--line);background:rgba(2,10,6,.72);padding:14px 12px;position:relative}
+.stats>div:before{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--verm);box-shadow:0 0 8px var(--verm)}
+.hazard-bar{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:11px 16px;background:repeating-linear-gradient(45deg,rgba(200,255,30,.14) 0 16px,rgba(2,10,6,.9) 16px 32px);color:var(--lime);font-weight:700;letter-spacing:.26em;font-size:10px;text-transform:uppercase;border-block:1px solid var(--line);text-align:center}
+.classes{border-top:0}
+@media(max-width:899px){.ledger-in{justify-content:center}.led-tag{display:none}.wordmark b{font-size:23px}.brand img{width:46px;height:46px}.hero-copy{border-left-width:7px}.specimen-plate{font-size:10px}.specimen-plate span,.specimen-plate b{padding:8px 9px}.hazard-bar{gap:14px}}
