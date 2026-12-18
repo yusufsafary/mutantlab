@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="MutantLab breach seal">
-<rect width="1024" height="1024" fill="#04100b"/>
-<circle cx="512" cy="500" r="500" fill="#0d2f1e" opacity="0.55"/>
-<polygon points="300,168 724,168 856,300 856,724 724,856 300,856 168,724 168,300" fill="#071a12" stroke="#c8ff1e" stroke-width="46" stroke-linejoin="round"/>
-<polygon points="302,726 302,352 512,572 722,352 722,726 622,726 622,522 512,652 402,522 402,726" fill="#f2f6e4"/>
-<polygon points="512,346 574,408 512,470 450,408" fill="#ff5a36"/>
-<circle cx="512" cy="408" r="19" fill="#04100b"/>
-<circle cx="512" cy="389" r="7" fill="#f2f6e4"/>
+<rect width="1024" height="1024" fill="#040810"/>
+<circle cx="512" cy="500" r="500" fill="#0d192f" opacity="0.55"/>
+<polygon points="300,168 724,168 856,300 856,724 724,856 300,856 168,724 168,300" fill="#070e1a" stroke="#1e9eff" stroke-width="46" stroke-linejoin="round"/>
+<polygon points="302,726 302,352 512,572 722,352 722,726 622,726 622,522 512,652 402,522 402,726" fill="#e4eef6"/>
+<polygon points="512,346 574,408 512,470 450,408" fill="#d3e5ff"/>
+<circle cx="512" cy="408" r="19" fill="#040810"/>
+<circle cx="512" cy="389" r="7" fill="#e4eef6"/>
 <polyline points="830,252 736,352 776,462 682,552" fill="none" stroke="#ffffff" stroke-opacity="0.94" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M736 352 L634 334 M776 462 L858 518 M682 552 L772 592" stroke="#ffffff" stroke-opacity="0.68" stroke-width="9" stroke-linecap="round"/>
-<g fill="#c8ff1e" opacity="0.6"><path d="M330 806 L360 806 L374 772 L344 772 Z"/><path d="M442 806 L472 806 L486 772 L456 772 Z"/><path d="M554 806 L584 806 L598 772 L568 772 Z"/><path d="M666 806 L696 806 L710 772 L680 772 Z"/></g>
+<g fill="#1e9eff" opacity="0.6"><path d="M330 806 L360 806 L374 772 L344 772 Z"/><path d="M442 806 L472 806 L486 772 L456 772 Z"/><path d="M554 806 L584 806 L598 772 L568 772 Z"/><path d="M666 806 L696 806 L710 772 L680 772 Z"/></g>
 </svg>
